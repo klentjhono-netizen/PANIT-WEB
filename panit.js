@@ -3,7 +3,7 @@ const labels={
   "en": {
     "capture": "Capture",
     "log": "Session log",
-    "guide": "Study guide",
+    "guide": "How to use",
     "heading": "Image capture",
     "intro": "Capture or upload a close-up of a printed skin reference.",
     "connecting": "Loading model…",
@@ -43,17 +43,6 @@ const labels={
     "notice": "This is not a diagnosis. Consult a qualified health professional about skin concerns.",
     "prototype": "Research prototype",
     "review": "Quality thresholds and translations await review.",
-    "scope": "How to interpret this research comparison and its limits.",
-    "method": "Capture protocol",
-    "methodBody": "Use the same matte print, phone mode and 1× zoom. Turn off flash. Compare freehand (C0) with the fixed housing (C1). Align the rear camera and record light levels separately. The setup switch changes guidance and log fields only.",
-    "checks": "Quality and retakes",
-    "checksBody": "OpenCV checks sharpness, exposure and framing. The default limits are provisional until tested with 25 housing photos. Framing uses central detail. Patch visibility estimates gray pixels at the lower right. The test chart checks quality only.",
-    "pilot": "What v2 compares",
-    "pilotBody": "Each of 114 psoriasis-labeled photos supplied two regions, one visibly marked and one clearer. We fine-tuned MobileNetV3Small using 73 pairs, calibrated it on 18 and tested it on 23. The square spans 60% of the shorter side. The model uses local differences in color and texture.",
-    "limits": "What the scores cannot tell you",
-    "limitsBody": "The clearer regions have no verified healthy-skin diagnosis. On 48 separately selected SCIN regions, v2 withheld 8 labels and incorrectly matched 2 marked areas to clearer skin. A high model score can be wrong. Other diseases and real-world photos have not been validated.",
-    "words": "AI visual notes",
-    "wordsBody": "A separate CLIP model compares the image with fixed phrases about five visible features. Unclear matches are marked not assessable. The descriptions may be wrong and need expert review. Language changes never affect the label.",
     "data": "Image handling",
     "dataBody": "GitHub Pages serves the app and its models. It can log page and file requests. Your browser processes reference images locally. PANIT sends no photos, scores or session records to a server. Reloading clears the log. Use only approved study references.",
     "session": "This tab keeps measurements until you refresh or close it. No photos are included.",
@@ -135,12 +124,31 @@ const labels={
     "rights": "For noncommercial research. The app includes a trained model and no source photos.",
     "reload": "Reload page",
     "optNotes": "Include AI visual notes (about 70 MB on first use).",
-    "loadingNotes": "Loading visual notes…"
+    "loadingNotes": "Loading visual notes…",
+    "guideTitle": "How to use PANIT",
+    "guideIntro": "Use an approved skin reference without personal details. Never use patient photos.",
+    "goCapture": "Go to Capture",
+    "prepareTitle": "Set up your reference",
+    "prepareBody": "On {capture}, wait for {ready}. Choose {free} if you hold the phone or {hood} if you use the fixed mount. Lay the print flat in even light and turn off the flash.",
+    "imageTitle": "Take or upload a photo",
+    "imageBody": "Select {open} and allow camera access. Fill the center square with skin, keeping labels and borders outside it. Tap {snap}, or use {upload} for a saved JPG, PNG or WebP up to 12 MB.",
+    "analyzeTitle": "Review and analyze",
+    "analyzeBody": "Check that the square shows only the skin detail and the image is in focus. Use {retake} to start over. Otherwise, tick the box to confirm the reference, then select {run}.",
+    "readTitle": "Read the result",
+    "readBody": "If PANIT asks for a retake, follow the tips and select {new}. If you see {uncertain}, the model could not choose a label. The score shows how strongly the model favors one pattern.",
+    "saveTitle": "Save your results",
+    "saveBody": "Use {export} to download one result as JSON. For all results, open {log} and select {csv} before you refresh or close the tab.",
+    "practiceTitle": "Practice without a photo",
+    "practiceBody": "Open the test chart, then select {check}. This tests image quality only. It won’t give a skin label.",
+    "meaningTitle": "What the labels mean",
+    "meaningBody": "{marked_reference} means the image looks more like visibly affected areas in the reference photos. {clear_reference} means it looks more like clearer areas in those same photos.",
+    "meaningLimit": "Those clearer areas were never confirmed healthy. PANIT cannot diagnose or rule out psoriasis.",
+    "aboutModel": "Model and privacy details"
   },
   "fil": {
     "capture": "Kunan",
     "log": "Tala ng sesyon",
-    "guide": "Gabay",
+    "guide": "Paano gamitin",
     "heading": "Pagkuha ng larawan",
     "intro": "Kunan o mag-upload ng malapítang larawan ng nakaimprentang balat.",
     "connecting": "Inihahanda ang modelo…",
@@ -180,17 +188,6 @@ const labels={
     "notice": "Hindi ito diagnosis. Kumonsulta sa propesyonal sa kalusugan kung may alalahanin sa balat.",
     "prototype": "Prototipong pananaliksik",
     "review": "Susuriin pa ang mga pamantayan at salin.",
-    "scope": "Gabay sa paghahambing ng mga larawan at mga limitasyon nito.",
-    "method": "Paraan ng pagkuha",
-    "methodBody": "Gamitin ang parehong matte print, mode at 1× zoom. Patayin ang flash. Ihambing ang hawak-kamay (C0) at may housing (C1). Itapat ang likurang kamera at itala ang liwanag. Gabay at tala lang ang binabago ng pagpili.",
-    "checks": "Kalidad at pag-ulit",
-    "checksBody": "Sinusuri ng OpenCV ang linaw, liwanag at paggitna. Pansamantala ang pamantayan hanggang masuri ang 25 kuha sa housing. Tinataya ang detalye sa gitna at abong bahagi sa kanang ibaba. Kalidad lang ang sinusuri sa tsart.",
-    "pilot": "Ano ang inihahambing ng v2",
-    "pilotBody": "Mula sa 114 na larawang may label na psoriasis, pumili ng bahaging may marka at mas malinaw na katabi. Gumamit ng 73 pares sa pagsasanay ng MobileNetV3Small, 18 sa kalibrasyon at 23 sa pagsubok. Ang parisukat ay 60% ng mas maikling gilid. Sinusuri ang lokal na kulay at tekstura.",
-    "limits": "Limitasyon ng puntos",
-    "limitsBody": "Walang kumpirmasyon na malusog ang mas malinaw na bahagi. Sa 48 na hiwalay na bahagi sa SCIN, 8 ang walang tiyak na sagot at 2 ang may markang maling itinuring na mas malinaw. Maaaring mali kahit mataas ang puntos. Hindi pa nasusuri ang ibang sakit o karaniwang litrato.",
-    "words": "Paglalarawan ng AI",
-    "wordsBody": "Inihahambing ng hiwalay na CLIP ang larawan sa mga parirala para sa limang katangian. Hindi masusuri ang hindi malinaw. Maaaring mali ang paglalarawan at kailangan ng pagsusuri ng eksperto. Hindi naaapektuhan ng wika ang label.",
     "data": "Paghawak ng larawan",
     "dataBody": "Maaaring itala ng GitHub Pages ang mga kahilingan para sa app at modelo. Dito lang sa device sinusuri ang larawan. Walang larawan, resulta o tala ng sesyon na ipinapadala sa server. Mawawala ang tala kapag ni-reload ang tab. Walang larawan sa na-export na tala. Aprubadong reperensiya lang ang gamitin. Huwag gumamit ng litrato ng pasyente.",
     "session": "Nasa tab na ito ang sukat hanggang i-refresh o isara ito. Walang larawan sa tala.",
@@ -272,12 +269,31 @@ const labels={
     "rights": "Para sa di-komersiyal na pananaliksik. Kasama ang modelo at walang orihinal na larawan.",
     "reload": "I-reload ang pahina",
     "optNotes": "Isama ang paglalarawan ng AI (mga 70 MB sa unang paggamit).",
-    "loadingNotes": "Inihahanda ang paglalarawan…"
+    "loadingNotes": "Inihahanda ang paglalarawan…",
+    "guideTitle": "Paano gamitin ang PANIT",
+    "guideIntro": "Gumamit ng aprubadong larawan ng balat na walang personal na detalye. Huwag gumamit ng litrato ng pasyente.",
+    "goCapture": "Pumunta sa Kunan",
+    "prepareTitle": "Ihanda ang reperensiya",
+    "prepareBody": "Sa {capture}, hintaying lumabas ang {ready}. Piliin ang {free} kung hawak mo ang telepono o {hood} kung nakakabit ito sa patungan. Ilatag ang nakaimprentang larawan sa pantay na liwanag at patayin ang flash.",
+    "imageTitle": "Kumuha o mag-upload ng litrato",
+    "imageBody": "Piliin ang {open} at payagan ang paggamit ng kamera. Punuin ng balat ang parisukat sa gitna. Iwan sa labas ang mga label at gilid. Pindutin ang {snap} o piliin ang {upload} para sa JPG, PNG o WebP na hanggang 12 MB.",
+    "analyzeTitle": "Suriin ang kuha",
+    "analyzeBody": "Tiyaking malinaw ang larawan at balat lang ang nasa parisukat. Piliin ang {retake} kung kailangan. Kung maayos na, lagyan ng tsek ang kahon para kumpirmahin ang reperensiya at piliin ang {run}.",
+    "readTitle": "Basahin ang resulta",
+    "readBody": "Kung kailangan ng panibagong kuha, sundin ang mga payo at piliin ang {new}. Kapag {uncertain} ang resulta, walang piniling label ang modelo. Ipinapakita ng puntos kung gaano kalakas ang pagkiling nito sa isang pattern.",
+    "saveTitle": "I-save ang mga resulta",
+    "saveBody": "Piliin ang {export} para i-download ang isang resulta bilang JSON. Para sa lahat ng resulta, buksan ang {log} at piliin ang {csv} bago i-refresh o isara ang tab.",
+    "practiceTitle": "Magsanay nang walang litrato",
+    "practiceBody": "Buksan ang tsart at piliin ang {check}. Kalidad lang ng larawan ang susuriin. Walang ibibigay na label para sa balat.",
+    "meaningTitle": "Kahulugan ng mga label",
+    "meaningBody": "Ang {marked_reference} ay nangangahulugang mas kahawig ng larawan ang mga bahaging may nakikitang marka sa mga reperensiya. Ang {clear_reference} ay nangangahulugang mas kahawig nito ang mga bahaging mas kaunti ang marka sa parehong mga larawan.",
+    "meaningLimit": "Hindi nakumpirmang malusog ang mga bahaging iyon. Hindi kayang tiyakin ng PANIT kung may psoriasis o wala.",
+    "aboutModel": "Modelo at pagkapribado"
   },
   "ceb": {
     "capture": "Kuha",
     "log": "Talaan sa sesyon",
-    "guide": "Giya",
+    "guide": "Unsaon paggamit",
     "heading": "Pagkuha og hulagway",
     "intro": "Pagkuha o pag-upload og duol nga hulagway sa giimprentang reperensiya sa panit.",
     "connecting": "Giandam ang modelo…",
@@ -317,17 +333,6 @@ const labels={
     "notice": "Dili kini diyagnosis. Konsulta sa propesyonal sa panglawas kon adunay kabalaka sa panit.",
     "prototype": "Prototipo sa panukiduki",
     "review": "Susihon pa ang mga sukdanan ug hubad.",
-    "scope": "Giya sa pagtandi sa mga hulagway ug sa mga limitasyon niini.",
-    "method": "Pamaagi sa pagkuha",
-    "methodBody": "Gamita ang samang matte nga giimprenta, mode ug 1× zoom. Palonga ang flash. Itandi ang kinamot (C0) ug may housing (C1). Ipahiangay ang likod nga kamera ug itala ang kahayag. Giya ug talaan lang ang mausab sa pagpili.",
-    "checks": "Kalidad ug pag-usab",
-    "checksBody": "Susihon sa OpenCV ang katin-aw, kahayag ug pagpatunga. Pasiuna pa ang mga sukdanan hangtod masusi ang 25 ka kuha sa housing. Gibanabana ang detalye sa tunga ug abohon nga bahin sa ubos sa tuo. Kalidad lang ang sulayan sa tsart.",
-    "pilot": "Unsa ang itandi sa v2",
-    "pilotBody": "Sa 114 ka hulagway nga gimarkahang psoriasis, gipili ang may marka ug mas klarong bahin. Gigamit ang 73 ka pares sa pagbansay sa MobileNetV3Small, 18 sa pagkalibrar ug 23 sa pagsulay. Ang kwadro kay 60% sa mas mubo nga kilid. Susihon ang kolor ug tekstura.",
-    "limits": "Limitasyon sa puntos",
-    "limitsBody": "Wala makumpirma nga himsog ang mas klarong mga bahin. Sa lahing 48 ka bahin sa SCIN, 8 ang walay tinong tubag ug 2 nga may marka ang sayop nga gipares sa mas klarong panit. Mahimong sayop bisan taas ang puntos. Wala pa masulayi sa laing sakit o kasagarang litrato.",
-    "words": "Paghulagway sa AI",
-    "wordsBody": "Itandi sa lahi nga CLIP ang hulagway sa mga pulong bahin sa lima ka kinaiya. Dili masusi ang dili klaro. Mahimong sayop ang paghulagway ug kinahanglan susihon sa eksperto. Walay epekto ang pinulongan sa label.",
     "data": "Pagdumala sa hulagway",
     "dataBody": "Mahimong irekord sa GitHub Pages ang mga hangyo alang sa app ug modelo. Sa kini nga device ra susihon ang hulagway. Walay hulagway, resulta o talaan sa sesyon nga ipadala sa server. Mawala ang talaan kon i-reload ang tab. Walay litrato sa gi-export nga talaan. Aprubadong reperensiya lang ang gamita. Ayaw paggamit og hulagway sa pasyente.",
     "session": "Magpabilin sa tab ang sukod hangtod i-refresh o sirad-an. Walay litrato sa talaan.",
@@ -409,7 +414,26 @@ const labels={
     "rights": "Alang sa dili komersiyal nga panukiduki. Apil ang modelo ug walay orihinal nga mga litrato.",
     "reload": "I-reload ang panid",
     "optNotes": "Iapil ang paghulagway sa AI (mga 70 MB sa unang paggamit).",
-    "loadingNotes": "Giandam ang paghulagway…"
+    "loadingNotes": "Giandam ang paghulagway…",
+    "guideTitle": "Unsaon paggamit sa PANIT",
+    "guideIntro": "Gamita ang aprubadong hulagway sa panit nga walay personal nga detalye. Ayaw paggamit og litrato sa pasyente.",
+    "goCapture": "Adto sa Kuha",
+    "prepareTitle": "Andama ang reperensiya",
+    "prepareBody": "Sa {capture}, hulata nga makita ang {ready}. Pilia ang {free} kon nagkupot ka sa telepono o {hood} kon naa kini sa patunganan. Ipatag ang giimprentang hulagway sa patas nga kahayag ug palonga ang flash.",
+    "imageTitle": "Pagkuha o pag-upload og litrato",
+    "imageBody": "Pilia ang {open} ug tugoti ang paggamit sa kamera. Pun-a og panit ang kwadro sa tunga. Ibilin sa gawas ang mga label ug kilid. Pislita ang {snap} o pilia ang {upload} alang sa JPG, PNG o WebP nga hangtod sa 12 MB.",
+    "analyzeTitle": "Susihon ang kuha",
+    "analyzeBody": "Siguroha nga klaro ang litrato ug panit lang ang naa sa kwadro. Pilia ang {retake} kon gikinahanglan. Kon maayo na, tseki ang kahon aron kumpirmahon ang reperensiya ug pilia ang {run}.",
+    "readTitle": "Basaha ang resulta",
+    "readBody": "Kon kinahanglan usbon ang kuha, sunda ang mga tambag ug pilia ang {new}. Kon {uncertain} ang resulta, walay napiling label ang modelo. Gipakita sa puntos kon unsa ka kusog ang pagpabor sa modelo sa usa ka hitsura.",
+    "saveTitle": "I-save ang mga resulta",
+    "saveBody": "Pilia ang {export} aron ma-download ang usa ka resulta isip JSON. Para sa tanang resulta, ablihi ang {log} ug pilia ang {csv} sa dili pa i-refresh o sirad-an ang tab.",
+    "practiceTitle": "Pagpraktis nga walay litrato",
+    "practiceBody": "Ablihi ang tsart ug pilia ang {check}. Kalidad ra sa hulagway ang susihon. Walay ihatag nga label sa panit.",
+    "meaningTitle": "Kahulogan sa mga label",
+    "meaningBody": "Ang {marked_reference} nagpasabot nga mas susama ang hulagway sa mga bahin nga adunay klarong marka sa mga reperensiya. Ang {clear_reference} nagpasabot nga mas susama kini sa mga bahin nga mas gamay ang marka sa maong mga litrato.",
+    "meaningLimit": "Wala makumpirma nga himsog ang maong mga bahin. Dili matino sa PANIT kon adunay psoriasis o wala.",
+    "aboutModel": "Modelo ug pagkapribado"
   }
 };
 'use strict';
@@ -443,7 +467,20 @@ const pair = (a,b) => '<div><dt>'+t(a)+'</dt><dd>'+b+'</dd></div>';
 const setLabel = (id,key) => {const el=$(id).querySelector('span')||$(id); el.textContent=t(key);};
 const outcome = r => r.outcome==='chart'?'passed':r.reason==='retake'?'retry':r.outcome;
 const caption = (r,language) => Object.entries(r.description?.features||{}).map(([k,v])=>labels[language][k]+' — '+labels[language][v]).join('. ');
+// Insert the translated control names into the instructions as plain text.
+function renderInstructions(){
+  for(const paragraph of document.querySelectorAll('[data-instruction]')){
+    const pieces=t(paragraph.dataset.instruction).split(/\{(\w+)\}/);
+    paragraph.replaceChildren(...pieces.map((part,index)=>{
+      if(index%2===0)return part;
+      const label=document.createElement('strong');
+      label.textContent=t(part);
+      return label;
+    }));
+  }
+}
 function render(){
+  if(document.documentElement.lang!==lang || !$('guide').querySelector('[data-instruction]').hasChildNodes())renderInstructions();
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   $('flip').setAttribute('aria-label',t('flip'));
@@ -469,6 +506,7 @@ function render(){
   $('view').classList.toggle('live',live);
   show('art',idle); show('viewTag',idle); show('video',live); show('flip',live);
   show('preview',!!url); document.querySelector('.frame').hidden=!idle;updateField();
+  show('guideChart',idle);
   show('camera',idle); show('upload',idle); show('fileinfo',idle);
   show('snap',live); show('run',review); show('reset',live||review);
   show('checkline',review&&!chart);
@@ -644,6 +682,11 @@ $('free').onclick=()=>{mode='C0';render();};
 $('hood').onclick=()=>{mode='C1';if(!rear&&step==='live'){rear=true;camera();}render();};
 $('status').onclick=()=>location.hash='guide';
 $('back').onclick=()=>location.hash='capture';
+$('guideChart').onclick=()=>{
+  if(step!=='idle')return;
+  location.hash='capture';
+  sample();
+};
 $('camera').onclick=()=>{rear=true;camera();};
 $('flip').onclick=()=>{rear=!rear;camera();};
 $('upload').onclick=()=>$('picker').click();

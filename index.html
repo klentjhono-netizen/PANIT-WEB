@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="Compare approved skin reference images in your browser with PANIT v2, a noncommercial research prototype."><title>PANIT v2 · Research imaging</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzkxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjQ3ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggZD0iTTkgMTZ2LTNxMC00IDQtNGgzbTE0IDBoM3E0IDAgNCA0djNtMCAxNHYzcTAgNC00IDRoLTNtLTE0IDBoLTNxLTQgMC00LTR2LTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMTIgMjBsMTEtNiAxMSA2LTExIDZ6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMyAyNWwxMCA1LjVMMzMgMjUiIHN0cm9rZT0iI2EwZWFmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
-<link rel="stylesheet" href="./panit.css">
+<link rel="stylesheet" href="./panit.css?v=ff2557f8da">
 </head>
 <body><noscript>Enable JavaScript to use PANIT v2.</noscript>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -314,7 +314,7 @@
    
    <a href="#log" id="nav-log"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span data-t="log"></span><small id="count" hidden></small></a>
    
-   <a href="#guide" id="nav-guide"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span data-t="guide"></span></a>
+   <a href="#guide" id="nav-guide"><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg><span data-t="guide"></span></a>
    
   </nav>
   <label class="language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><select id="language" aria-label="Language">
@@ -384,25 +384,56 @@
  <div class="tools"><button class="secondary" id="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg><span data-t="clear"></span></button><button class="primary" id="csv"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-t="csv"></span></button></div></div>
  <div class="card logbox" id="records"></div>
 </section>
-<section class="page" id="guide" hidden>
- <div class="heading"><div><h1 data-t="guide"></h1><p data-t="scope"></p></div></div>
- <div class="guideGrid">
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><h2 data-t="method"></h2><p data-t="methodBody"></p></article>
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></span><h2 data-t="checks"></h2><p data-t="checksBody"></p></article>
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 data-t="pilot"></h2><p data-t="pilotBody"></p><p id="params"></p></article>
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg></span><h2 data-t="limits"></h2><p data-t="limitsBody"></p></article>
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><h2 data-t="words"></h2><p data-t="wordsBody"></p></article>
- 
-  <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"/></svg></span><h2 data-t="data"></h2><p data-t="dataBody"></p></article>
- 
+<section class="page" id="guide" hidden aria-labelledby="howTitle">
+ <div class="heading">
+  <div><h1 id="howTitle" data-t="guideTitle"></h1><p data-t="guideIntro"></p></div>
+  <button class="primary" id="back"><span data-t="goCapture"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
  </div>
+ <div class="workspace instructions">
+  <ol class="card walkthrough" role="list">
+   <li><h2 data-t="prepareTitle"></h2><p data-instruction="prepareBody"></p></li>
+   <li><h2 data-t="imageTitle"></h2><p data-instruction="imageBody"></p></li>
+   <li><h2 data-t="analyzeTitle"></h2><p data-instruction="analyzeBody"></p></li>
+   <li><h2 data-t="readTitle"></h2><p data-instruction="readBody"></p></li>
+   <li><h2 data-t="saveTitle"></h2><p data-instruction="saveBody"></p></li>
+  </ol>
+  <div class="guideSide">
+   <aside class="card practice">
+    <div class="chartArt" aria-hidden="true">
+     <svg viewBox="0 0 300 116" fill="none">
+      <defs>
+       <pattern id="howBars" width="4" height="3" patternUnits="userSpaceOnUse"><path stroke="#233750" stroke-width="2" d="M1 0v3"/></pattern>
+       <pattern id="howWide" width="7" height="3" patternUnits="userSpaceOnUse"><path stroke="#233750" stroke-width="3" d="M2 0v3"/></pattern>
+      </defs>
+      <g stroke="#3982f1" stroke-width="2.7" stroke-linecap="round"><path d="M50 35V24q0-7 7-7h13M230 17h13q7 0 7 7v11M250 81v11q0 7-7 7h-13M70 99H57q-7 0-7-7V81"/></g>
+      <g transform="translate(79 14)" class="chartSheet">
+       <rect width="142" height="88" rx="6" fill="white" stroke="#c7d7ed"/>
+       <path stroke="#304765" stroke-width="3" stroke-linecap="round" d="M10 10h22m6 0h9"/>
+       <path stroke="#acbdd6" stroke-width="3" stroke-linecap="round" d="M119 10h13"/>
+       <g transform="translate(8 17)">
+        <path fill="#323a5a" d="M0 0h14v23H0z"/><path fill="#2162ab" d="M16 0h14v23H16z"/><path fill="#62cae4" d="M32 0h14v23H32z"/><path fill="#189680" d="M48 0h14v23H48z"/><path fill="#d9b048" d="M64 0h14v23H64z"/><path fill="#d38369" d="M80 0h14v23H80z"/><path fill="#b23c4d" d="M96 0h14v23H96z"/><path fill="#665c99" d="M112 0h14v23h-14z"/>
+        <path fill="#222" d="M0 25h14v11H0z"/><path fill="#3a3a3a" d="M16 25h14v11H16z"/><path fill="#585858" d="M32 25h14v11H32z"/><path fill="#747474" d="M48 25h14v11H48z"/><path fill="#909090" d="M64 25h14v11H64z"/><path fill="#aaa" d="M80 25h14v11H80z"/><path fill="#c8c8c8" d="M96 25h14v11H96z"/><path fill="#e3e3e3" d="M112 25h14v11h-14z"/>
+        <path fill="url(#howBars)" d="M0 42h24v19H0zM28 42h24v19H28z"/><path fill="url(#howWide)" d="M56 42h21v19H56zM80 42h21v19H80z"/><path fill="#919191" d="M105 42h21v19h-21z"/>
+       </g>
+      </g>
+     </svg>
+    </div>
+    <h2 data-t="practiceTitle"></h2>
+    <p data-instruction="practiceBody"></p>
+    <button class="secondary" id="guideChart" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flask-conical"/></svg><span data-t="chart"></span></button>
+   </aside>
+   <aside class="card labelHelp">
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-t="meaningTitle"></span></h2>
+    <p data-instruction="meaningBody"></p>
+    <p data-t="meaningLimit"></p>
+   </aside>
+  </div>
+ </div>
+ <details id="modelInfo">
+  <summary data-t="aboutModel"></summary>
+  <p id="params"></p><p data-t="dataBody"></p>
+ </details>
  <details id="credits"><summary data-t="credit"></summary><p>PANIT_02-2.0 · MobileNetV3Small · ImageNet · Sayed Hossain Jobayer / Skin Diseases Identification (Kaggle, CC BY-NC-SA 4.0) · <span data-t="rights"></span></p><p><a style="color:#155acf;text-decoration:underline" href="./NOTICES.txt" target="_blank" rel="noopener" data-t="credit"></a></p></details>
- <button class="link back"  id="back"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-t="capture"></span></button>
 </section>
 <div class="safety"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><div><strong data-t="safety"></strong> <span data-t="notice"></span><span class="bias" data-t="bias"></span></div></div>
 <footer><span>PANIT_02 <b>·</b> <span data-t="prototype"></span></span><span data-t="review"></span></footer>
@@ -411,5 +442,5 @@
 
 <script src="./ort.js"></script>
 <script src="./inference.js"></script>
-<script src="./panit.js"></script>
+<script src="./panit.js?v=728b4dac51"></script>
 </body></html>

@@ -1,6 +1,6 @@
 # PANIT WEB v2
 
-[Open the PANIT research demo](https://klentjhono-netizen.github.io/PANIT-WEB/) · [Sources and licenses](NOTICES.txt)
+[Open the PANIT research demo](https://klentjhono-netizen.github.io/PANIT-WEB/) · [How to use PANIT](https://klentjhono-netizen.github.io/PANIT-WEB/#guide) · [Sources and licenses](NOTICES.txt)
 
 PANIT compares the center of a printed skin reference with visually marked and clearer regions in psoriasis-labeled photographs. **For noncommercial research only.** PANIT cannot diagnose or rule out any skin condition. Consult a qualified health professional about skin concerns.
 

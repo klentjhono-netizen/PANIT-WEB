@@ -1,42 +1,56 @@
-# PANIT WEB v2.1
+# PANIT v3 research demo
 
-[Open the PANIT research demo](https://klentjhono-netizen.github.io/PANIT-WEB/) · [How to use PANIT](https://klentjhono-netizen.github.io/PANIT-WEB/#guide) · [Sources and licenses](NOTICES.txt)
+[Open PANIT](https://klentjhono-netizen.github.io/PANIT-WEB/?v=3) · [How to use](https://klentjhono-netizen.github.io/PANIT-WEB/?v=3#guide) · [Credits and licenses](NOTICES.txt)
 
-**New images receive photo-quality checks only.** PANIT cannot identify or exclude melanoma, psoriasis or other conditions. A previously displayed “Psoriasis” or “Healthy skin” label cannot establish what a spot is. Seek prompt medical care for a new, changing, bleeding or concerning spot.
+**Research references only.** Never use a personal image to decide whether to seek care. PANIT can miss psoriasis, give a wrong label and mistake other conditions for healthy skin. It cannot diagnose or rule out melanoma. Seek prompt medical care for a new, changing, bleeding or otherwise concerning spot.
 
-## How to use the research demo
+## How it works
 
-1. Wait for **Research mode · v2.1**. Replace old offline copies. If an old tab is still open, close and reopen it.
-2. Use **Try test chart** and **Check quality** to practice with an image that contains no skin.
-3. Choose **Open camera** or **Upload image** for authorized research materials without identifying information. Choose **Check image**. New captures and unregistered uploads return **No skin assessment** with technical measurements only. Neither the confirmation box nor passing a quality check can enable classification.
-4. Use **Save result** for JSON or **Session log → Export CSV**. The app withholds all disease labels, model scores and AI notes on new images, including images of psoriasis.
+1. Choose an approved, de-identified JPG, PNG or WebP up to 12 MB or take a photo of a reference print. Keep text, labels and borders outside the whole image. Use even light and check the focus.
+2. Confirm permission and choose **Analyze image**. **Psoriasis** and **Healthy skin** indicate visual resemblance to research photos. **Not detected** means no reliable match, including cases where image quality prevented comparison. It says nothing about the absence of disease. A damaged or unsupported file produces a file error.
+3. On a match, switch **Heat map** off to see the original. The slider controls opacity. Warmer colors indicate stronger positive support for the selected CNN label. The overlay is approximate and does not locate disease, measure its severity or represent clinical risk.
+4. **Save result** exports JSON. **Session log** exports CSV. Images and maps are never included. Optional AI notes use a separate CLIP model and cannot change the outcome. The practice chart runs quality checks only.
 
-GitHub Pages serves the app and model files and can log requests for them. The app processes images on your device. It sends no photographs, results or session records to a server. Do not use patient photos.
+## Tests and limitations
 
-## How the restriction works
+The main test split includes 1,053 images withheld from weight fitting. Earlier runs were examined during development, so these figures need confirmation on fresh data. Quality-blocked images are already included in **Not detected**.
 
-Before inference, the app checks the dimensions and SHA-256 digest of the complete decoded RGB pixels against the 46 archived internal test tiles. Only an exact 80 × 80 match can replay the study. Failed verification, including an unavailable digest API, gives no skin assessment. Filenames, metadata, confidence and user declarations cannot establish a match. The registry contains no photographs or target labels.
+| Reference group | Healthy skin | Psoriasis | Not detected | Of which quality blocked | Total |
+|---|---:|---:|---:|---:|---:|
+| Arsenic folder | 0 | 0 | 149 | 0 | 149 |
+| Eczema folder | 0 | 1 | 272 | 67 | 273 |
+| Melanoma folder | 0 | 0 | 315 | 183 | 315 |
+| Similar conditions | 0 | 0 | 99 | 12 | 99 |
+| Normal folder | 59 | 0 | 48 | 15 | 107 |
+| Psoriasis filenames | 0 | 11 | 99 | 22 | 110 |
 
-The original digital experiment used full prepared tiles without a camera gate. Replay uses those same inputs and the frozen cutoff. Results say **Marked pattern**, **Clearer pattern** or **Uncertain**. Those words describe reference patterns only. Additional visual notes are optional on the hosted page. Changing the interface language never changes the decision.
+- **Healthy skin** — 59 of 59 labels agreed with the source. The model matched 59 of 107 target images.
+- **Psoriasis** — 11 of 12 labels agreed with the source. The model matched 11 of 110 target images.
 
-This is a restriction on where the CNN can run. It does not detect a new condition or add an unknown class to the trained model. The CNN weights, pilot scores and development partitions are unchanged. **For noncommercial research only.**
+These counts refer to dataset labels. They are unsuitable for estimating clinical accuracy. No independent physician confirmed these images. A result on these photos cannot guarantee that a new melanoma image will be rejected. The mixture of conditions, cameras, backgrounds, skin tones and capture styles can all change performance.
 
-## Original pilot and limitations
+The first model declined all 49 SCIN psoriasis examples. The next run added 131 photos from 112 SCIN cases to training, including 51 photos from 32 psoriasis cases. All photographs of each selected case stayed on one side of the split. The remaining 17 psoriasis cases and 90 comparison cases were excluded from training. This is a development check because the earlier experiment already used some of these images for evaluation.
 
-This separate pilot used 114 psoriasis-labeled photos. An AI assistant selected one visibly marked region and one clearer region per photo. Both regions from each photo stayed together in the same split. Training used 73 pairs, calibration used 18 and testing used 23. Matching regions within each photo reduces differences in image source and size. Other biases can remain.
+| Reference group | Healthy skin | Psoriasis | Not detected | Of which quality blocked | Total |
+|---|---:|---:|---:|---:|---:|
+| SCIN eczema | 0 | 0 | 30 | 13 | 30 |
+| SCIN other conditions | 0 | 0 | 60 | 15 | 60 |
+| SCIN psoriasis | 0 | 0 | 17 | 5 | 17 |
 
-No clinician verified the regional labels. Clearer areas may also be affected. The score reflects the model's preference between two visual patterns. It cannot estimate a person's chance of disease. Even high scores can be wrong. On a separate comparison of 48 SCIN regions the model withheld eight labels and matched two marked regions to clearer skin. Performance across skin tones and real-world capture conditions remains unverified.
+SCIN cases use the leading weighted condition label. A psoriasis weight of at least 0.50 or a comparison weight of at least 0.80 was required. This small, selected sample does not establish performance on new phones or in clinical use.
 
-The app runs a MobileNetV3Small CNN exported to ONNX. A separate CLIP model compares visible features with fixed phrases. Visual notes never affect the CNN result. Quality thresholds, translations and descriptions need expert review.
+## Model details
 
-## Hosting
+MobileNetV3Small began with ImageNet weights. We fine-tuned two versions using the same frozen early layers, separate upper convolutions and separate linear heads. The first used 3,153 photos. The second used 3,284 including all of the first set. Validation loss selected epochs 5 and 4 respectively. A shared ONNX graph computes both branches. The main source is Skin Diseases Identification v1. We kept selected camera filenames in the Normal folder and six psoriasis filename families. We grouped duplicates and near duplicates before splitting. Patient identifiers are unavailable, so this cannot establish patient independence. Camera and source cues may remain.
 
-The self-contained website lives on the **gh-pages** branch. The Python application on **main** is separate. GitHub Pages can serve this branch directly from **/(root)**. Keep the versioned binary files beside the HTML and scripts. No server-side inference or API key is needed.
+The engine resizes the whole image to 224 × 224 pixels, then compares two 160 × 160 views from the full image and the centered 75% inset. A separate focus check uses the central square shown before analysis. Each classifier has four internal scores, including two rejection signals trained on melanoma-folder and other examples. The only publishable matches are the two target patterns. All four decisions must agree. The first branch requires at least 0.95 for the Normal category and 0.85 for psoriasis. The second requires at least 0.85 for either category. Every melanoma-folder score must be at most 0.01. Both views also need sufficient cosine similarity to a training prototype. The minimums for Normal and psoriasis are [0.6294, 0.6538] in the first branch and [0.5525, 0.5923] in the second. Validation checks informed this joint rule. Scores are never shown as probabilities of disease.
 
-For a local test, run `python3 -m http.server 3000 --bind 127.0.0.1` in this directory and visit <http://127.0.0.1:3000/>. Camera access requires localhost or HTTPS.
+Class activation mapping uses the same linear weights as the classifier. The mean of each signed 5 × 5 map plus bias reproduces its logit. For display the app averages the two signed maps for each view, interpolates positive contributions, projects both views back onto the photo, tapers the inset edges and rescales within that photo. Heat levels cannot be compared between images. No lesion outlines were used to validate localization.
 
-## Sources and terms
+## Deployment and privacy
 
-- Development data came from [Sayed Hossain Jobayer, Skin Diseases Identification v1](https://www.kaggle.com/datasets/sayedhossainjobayer/skin-diseases-identification), listed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This pilot selected, cropped, normalized and augmented matched regions. Respect the attribution, noncommercial and share-alike terms for covered material and adaptations. Rights and consent for individual photos remain unverified.
-- [SCIN, Google Research and contributors](https://github.com/google-research-datasets/scin) was used only for evaluation. No source photographs, study records or SCIN images are distributed here.
-- The classifier was initialized with [Keras MobileNetV3Small](https://keras.io/api/applications/mobilenet/) ImageNet weights. Visual notes use [Xenova's quantized export of OpenAI CLIP](https://huggingface.co/Xenova/clip-vit-base-patch32). See [notices](NOTICES.txt) for third-party terms.
+Only the gh-pages branch serves this demo. PANIT processes images locally. GitHub may log site and model requests. The tab clears its measurements on reload. The file named PANIT-v2.html retains its historical URL for existing links and now contains the standalone v3 build. Replace downloaded older copies. There are no source photographs in this release.
+
+Model SHA-256 (uncompressed ONNX) `8090d5ecec415797997a4eabc1184cbd63f45f32dd87f7fdb372b23d6a083813`
+
+For noncommercial research. See [NOTICES.txt](NOTICES.txt).

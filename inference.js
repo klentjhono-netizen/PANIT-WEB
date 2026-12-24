@@ -1,7 +1,7 @@
 'use strict';
 // Load versioned runtime assets from this site. All image processing stays in the browser.
 const offline=(()=>{
- const cfg={"preprocessing": "paired-rgb-v2", "field_fraction": 0.6, "detail": 80, "model": "PANIT_02-2.0", "sha": "a94725c0bc4b", "pilot": true, "gate": "provisional", "temperature": 0.47075829351367904, "threshold": 0.9999286530235482, "limits": {"focus_ratio": 0.06, "brightness_min": 45.0, "brightness_max": 220.0, "under": 0.27, "over": 0.22, "framing": 0.23, "patch": 0.0}, "clip": {"model": "Xenova/clip-vit-base-patch32", "revision": "6b7c523703ae26e39be4b03774966f8571c7f523", "prompt": "visual-1.0", "options": {"color": {"pink": "pink or red areas", "brown": "brown or tan areas", "light": "pale or whitish areas", "mixed": "multiple contrasting colors"}, "texture": {"smooth": "a smooth surface", "rough": "a rough uneven surface"}, "scaling": {"flakes": "visible white flakes on the surface", "noFlakes": "a continuous surface without obvious flakes"}, "border": {"sharpEdge": "a patch with a clearly defined edge", "softEdge": "a patch with a diffuse indistinct edge"}, "distribution": {"one": "one localized patch", "many": "multiple scattered patches", "even": "a uniform appearance across the image"}}}};
+ const cfg={"preprocessing": "rgb224-full-and-inset160-v3", "field_fraction": 0.6, "detail": 80, "model": "PANIT_03-3.0", "sha": "8090d5ecec41", "gate": "provisional", "limits": {"focus_ratio": 0.06, "brightness_min": 45.0, "brightness_max": 220.0, "under": 0.27, "over": 0.22, "framing": 0.23, "patch": 0.0}, "clip": {"model": "Xenova/clip-vit-base-patch32", "revision": "6b7c523703ae26e39be4b03774966f8571c7f523", "prompt": "visual-1.0", "options": {"color": {"pink": "pink or red areas", "brown": "brown or tan areas", "light": "pale or whitish areas", "mixed": "multiple contrasting colors"}, "texture": {"smooth": "a smooth surface", "rough": "a rough uneven surface"}, "scaling": {"flakes": "visible white flakes on the surface", "noFlakes": "a continuous surface without obvious flakes"}, "border": {"sharpEdge": "a patch with a clearly defined edge", "softEdge": "a patch with a diffuse indistinct edge"}, "distribution": {"one": "one localized patch", "many": "multiple scattered patches", "even": "a uniform appearance across the image"}}}, "cutoffs": [[0.95, 0.85], [0.85, 0.85]], "melVeto": 0.01, "minSupport": [[0.6294, 0.6538], [0.5525, 0.5923]]};
  const full=true;
  const spec={...cfg,descriptions:full};
  let network=null,clip=null,cvlib=null,words=null;
@@ -16,7 +16,7 @@ const offline=(()=>{
     "runtime-71aef04959-0.bin"
   ],
   "cnn": [
-    "cnn-707b962ced-0.bin"
+    "cnn-8090d5ecec-0.bin"
   ],
   "vision": [
     "vision-583fd1110a-0.bin",
@@ -49,7 +49,7 @@ const offline=(()=>{
    const bytes=new Uint8Array(await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
    if(globalThis.crypto?.subtle){
      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
-     if(hash!=={"module": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8", "runtime": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4", "cnn": "707b962ced138e39dd811c58594a6deeffb5c475e35517362f8d2f5dde7bab4d", "cv": "5ad229d2666fce6803a3af4a569121bd6da8d09d5c164dbafb0d7f758460c25e", "words": "b2bd4174040762ce2166b61b7fc9663ddfd4b4ec1383bbdc861875d6e653f922", "vision": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"}[key])throw new Error('Invalid resource '+key);
+     if(hash!=={"module": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8", "runtime": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4", "cnn": "8090d5ecec415797997a4eabc1184cbd63f45f32dd87f7fdb372b23d6a083813", "cv": "5ad229d2666fce6803a3af4a569121bd6da8d09d5c164dbafb0d7f758460c25e", "words": "b2bd4174040762ce2166b61b7fc9663ddfd4b4ec1383bbdc861875d6e653f922", "vision": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"}[key])throw new Error('Invalid resource '+key);
    }
    return bytes;
  }
@@ -110,32 +110,57 @@ const offline=(()=>{
      return Math.fround(Math.fround(lap/n)/Math.max(48,Math.fround(sobel/n)));
    }finally{gray.delete();}
  }
- function prepare(tile){
-   const cv=cvlib,w=tile.cols,h=tile.rows;
-   const centered=new cv.Mat(h,w,cv.CV_32FC3),blur=new cv.Mat(),norm=new cv.Mat(h,w,cv.CV_8UC3);
+ function pairedViews(src){
+   // Match the archived training transform. Use the whole image and a centered inset.
+   const cv=cvlib,base=new cv.Mat(),out=new cv.Mat();
+   let middle;
    try{
-     const sum=[0,0,0],n=w*h,rgb=tile.data;
-     for(let i=0;i<rgb.length;i++)sum[i%3]+=rgb[i];
-     const avg=sum.map(v=>Math.fround(v/n)),a=centered.data32F;
-     for(let i=0;i<rgb.length;i++)a[i]=rgb[i]-avg[i%3];
-     cv.GaussianBlur(centered,blur,new cv.Size(0,0),12,12,cv.BORDER_REFLECT_101);
-     const original=centered.data32F,smooth=blur.data32F,pixels=norm.data,F=Math.fround;
-     for(let i=0;i<pixels.length;i++){
-       const diff=F(original[i]-F(F(.55)*smooth[i]));
-       pixels[i]=Math.max(0,Math.min(255,round(F(127.5+F(F(2.35)*diff)))));
-     }
-     const out=resize(norm,224);
-     try{return new Float32Array(out.data);}finally{out.delete();}
-   }finally{centered.delete();blur.delete();norm.delete();}
+     cv.resize(src,base,new cv.Size(224,224),0,0,cv.INTER_AREA);
+     middle=base.roi(new cv.Rect(28,28,168,168));
+     const vector=new Float32Array(2*160*160*3);
+     [base,middle].forEach((im,i)=>{
+       cv.resize(im,out,new cv.Size(160,160),0,0,cv.INTER_AREA);
+       vector.set(out.data,i*160*160*3);
+     });
+     return vector;
+   }finally{middle?.delete();base.delete();out.delete();}
  }
-
- async function predict(pixels){
-   const input=new ort.Tensor('float32',pixels,[1,224,224,3]);
-   const result=await network.run({rgb:input});
-   const logit=result.logit.data[0];
-   result.logit.dispose();input.dispose();
-   if(!Number.isFinite(logit))throw new Error('Invalid prediction');
-   return 1/(1+Math.exp(-logit/cfg.temperature));
+ async function compare(src){
+   const input=new ort.Tensor('float32',pairedViews(src),[2,160,160,3]);
+   let res;
+   try{
+     res=await network.run({rgb:input});
+     const {scores,support,cams}=res;
+     if(scores.data.length!==16||support.data.length!==96||cams.data.length!==400 ||
+       ![scores,support,cams].every(x=>x.data.every(Number.isFinite)))throw new Error('Invalid network output');
+     const probs=[0,4,8,12].map(start=>{
+       const row=Array.from(scores.data.slice(start,start+4));
+       const a=row.map(v=>Math.exp(v-Math.max(...row)));
+       const sum=a.reduce((s,v)=>s+v,0);
+       return a.map(v=>v/sum);
+     });
+     // Both branches and both views must support the same target. Neither rejection channel is a diagnosis.
+     for(const k of [0,1]){
+       const match=probs.every((row,i)=>{
+         const head=i>>1,start=i*24+12*k;
+         const similarity=Math.max(...support.data.subarray(start,start+12));
+         return row[k]===Math.max(...row) && row[k]>=cfg.cutoffs[head][k] &&
+           row[2]<=cfg.melVeto && similarity>=cfg.minSupport[head][k];
+       });
+       if(match)return {
+         outcome:k===0?'healthy_skin':'psoriasis',
+         // The two branches use identical spatial coordinates. Average signed maps at each location.
+         map:[0,1].map(i=>Array.from({length:25},(_,j)=>{
+           const a=(4*i+k)*25+j;
+           return (cams.data[a]+cams.data[a+200])*.5;
+         }))
+       };
+     }
+     return {outcome:'not_detected',map:null};
+   }finally{
+     input.dispose();
+     if(res)Object.values(res).forEach(x=>x.dispose());
+   }
  }
  function measures(src,tile){
    const mat=resize(src,512),cv=cvlib,gray=new cv.Mat();
@@ -281,99 +306,29 @@ const offline=(()=>{
    const {model,revision,prompt}=cfg.clip;
    return {model,revision,prompt,features};
  }
- // Only exact, full RGB matches to archived 80 x 80 test regions can
- // replay the digital pilot. No reference labels or photos are stored here.
- const pilotRegions=new Set([
-  "008fa4d2805264ac9a799a4bac77705c17120c4e9dbedeaa16427ceb73057359",
-  "013fe7aeb2baedef1da78318708123c1f75049502dbca634fc80883f6fecf482",
-  "03c06e864f95306df0d89017f7a4b341418a26d3886154f183db2daa3e63ce7a",
-  "05f7554819f14c435f2832a05df5cffcc4b8f21370656e55ae5ef7d64b216837",
-  "0d5dfb08e8cd5b54922a0c2d48547392428a395dd303fd41ba986baacab099b5",
-  "1c295acb747aa26680622755d1bd9712ad5bb3c01669ff9a0b3d6512ad4a01c6",
-  "305dc7f3620ba807fd2e864c99094ef83a461fe048daed68096fd3d890b6f6e2",
-  "374646084d1031ec5af85efb0513f83e78ed376d971eacbc084f2a8286ca32b9",
-  "391149df7df69f45f637bc5ebbff91e1601b839e9878e9fdf540e714d511072e",
-  "3de2b64be80ba47584cbf5f60e994b240a5eeed7ac5f5b273a927ce9f22d0ca2",
-  "48645bce32140eb84418a2651dd25758a0f53b569e70132546a15e8e2d13d6fe",
-  "52665369f4f85e9bd3b491749fda68d1b4e96185048ae3aef5856a4af3889952",
-  "5509c3f3251311f93a554e948ff70e0af5c16df0c85e9b34fe794ce2164f01e3",
-  "5e1d26ff1c95e54564ecd8539a35fb526735da0c31a3ad207b20a533e0dcbad8",
-  "62ee15ea6682c87bb2a5a03d29d9cd9a3020880fb457f142217c6dc28b7de6ea",
-  "6b70b9847addc90f04241e886b2525ec0b762467dc5f505b8638dcaf219e05d3",
-  "6cfeacd2f95aea25df0ee05246fff37bbf15d3598ca629a5f984cbdb58d802bc",
-  "6fab68f2db4caf6953418eb0c3fc4536e95795bed6ae9baad3044c165739d505",
-  "7221e992070df89060cdef720b1cf2b306155565dbf4ae1fce1f0055d13b0168",
-  "7aa03f91cc05b9dbe5253e5661b1885753d906585accd474875e32b93ab57ed0",
-  "7bc7ab851d9c0d6f63772db1928ee96b498c48416896cd230dcb67bd7a2f6ff0",
-  "81953b523de6614eb95e290eec4034ce1a450234ce809a4939615d7116237f34",
-  "886d82062a154c0c2bdac8f62b1bc8cb8c77f0540a2aa0e846cf16d1452450eb",
-  "8958a7f88f3f679bccc633e1bdae2033167f9584fdbb85fe2aae73822c82d968",
-  "8bba9b286ac7167f779149bf2bfa18bbe2d5b89ae54422ba55b897d59aaba23f",
-  "8c6825f6ab8287464d0e6ccc06254422f10c4b3af334ab8c9375b048d54d381d",
-  "93368e1282f0092097161b289fcd282f6d0cbd01e242346bbea4870247dc2223",
-  "94afb464751b2f1384ccfc529899d0d034308a468b24239bd4a1aec2764b32e7",
-  "9ea6e22407e8d78f7e0e4dde77007d03efe97419fa24800c84870ff1533ca5b0",
-  "9f1b7d551ef135dc72561f757ce42c667dc3fb05a189faf057592bbff45dfcb0",
-  "a42f704bc4cbdcf1dac4f1c17cef6351c890b5b69d7954424daa70b6848df173",
-  "b17cdeeae236a4711971e466c8032230aa942346134cebad19f5ef073c3b8609",
-  "b3b8786e62ee3c3b73f23f06d7a4354b4f09315412f1b134c18faf5c93e8f5dc",
-  "b442f8a8445b012fb3bf2c25a422a9f15593072c57aaa849bcb504109412729e",
-  "bfcd92c145e480879207259bfb92c80698ec1e1aedc57110d937e9d106ecf296",
-  "c0bce690671995acc170d90243b6b3664d2599783735113d2478893806fed1d0",
-  "c5d75d19907047ce718898318f6a3d9ad05f7b599832e353c2737f369c8826c8",
-  "d04656bdba1b5d92897f1b98e33b88f3c61cc5c38b70a4f6c73847074199cf7a",
-  "d219827075af7aaaec9319325bbc0472631d0631785608f15e0dc149eb9c0493",
-  "dc350d352a803599ad60b1d8d8a379546880781532a8183d919f736b7ec7cab6",
-  "ea59e54c39dffc22c46a9328f2ce115389fddad310f121847ea59ee56afeadf7",
-  "ef4c32be13361867ef88dd907fa8696325e3c20164273ee9a88ea38daf34035d",
-  "f86b5b282036cc9058a93148313b5f9d6bd69805593f30d28d5cea8bdf921315",
-  "fc2e723e34b431339ac44af232bf6eb9d3703de8739a09ef6c74fdd9f2288bc2",
-  "fc70c03f415b89e571de37a11c472987f6ebf8da303059722154db2ec4f5e576",
-  "fedbe0075f724c77265046b8bb77fd69a6566a391dc37b6042c89b34b9f6fd5e"
-]);
- async function isPilotRegion(src){
-   if(src.rows!==80 || src.cols!==80 || src.data.length!==19200)return false;
-   try{
-     const digest=await crypto.subtle.digest('SHA-256',src.data.slice());
-     const id=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
-     return pilotRegions.has(id);
-   }catch{return false;}
- }
- async function analyze(img,file,chart,useNotes,progress){
+ async function analyze(img,file,chart,useNotes=false,progress){
    await validate(file);
    await img.decode();
    const src=readPixels(img);
-   let visual=null,square=null,tile=null;
-   let out;
+   let visual=null,square=null,tile=null,out;
    try{
-     const replay=!chart && await isPilotRegion(src);
-     square=replay?src.clone():crop(src);
-     tile=replay?square.clone():resize(square,cfg.detail);
-     const quality=measures(src,tile);
-     // The archived digital test used the full tiles without a camera gate.
-     const issues=replay?[]:failures(quality);
-     out={version:cfg.model,policy:'registered-tiles-v2.1',preprocessing:replay?cfg.preprocessing:null,
-       threshold:replay?cfg.threshold:null,field_fraction:chart?null:replay?1:cfg.field_fraction,
-       task:replay?'pilot_replay':'quality_only',quality,issues,gate:replay?'archived':'provisional',
-       outcome:'uncertain',confidence:null,probability:null,description:null,
-       reason:null,model:null,notice:"Image research only. PANIT cannot diagnose or rule out melanoma, psoriasis or other conditions. Seek prompt medical care for a suspicious spot."};
-     if(chart){
-       if(issues.length)out.reason='retake';
-       else {out.outcome='chart';out.reason='chartOnly';}
-       return out;
-     }
-     if(!replay){
-       out.outcome='unsupported';
-       out.reason='outsideStudy';
-       return out;
-     }
-      const p=await predict(prepare(tile));
-     out.probability=p;out.confidence=Math.max(p,1-p);out.model=cfg.sha;
-     if(out.confidence<cfg.threshold)out.reason='low';
-     else out.outcome=p>=.5?'marked_reference':'clear_reference';
-     if(useNotes)try{visual=clipTensor(square);}catch(e){out.description_error='noVlm';}
+     square=crop(src);tile=resize(square,cfg.detail);
+     const quality=measures(src,tile),issues=failures(quality);
+     if(!chart&&(Math.min(src.cols,src.rows)<96||Math.max(src.cols,src.rows)>2.5*Math.min(src.cols,src.rows)))issues.push('shape');
+     out={version:cfg.model,policy:'two-view-v3',preprocessing:cfg.preprocessing,field_fraction:chart?null:cfg.field_fraction,
+       task:chart?'quality_only':'research_comparison',quality,issues,gate:'provisional',
+       outcome:chart?'chart':'not_detected',reason:null,model:null,description:null,
+       notice:'Research patterns only. No result can confirm healthy skin or diagnose or exclude melanoma, psoriasis or any other disease. Seek prompt clinical assessment for a concerning spot.'};
+     if(issues.length){out.reason='qualityFail';return out;}
+     if(chart){out.reason='chartOnly';return out;}
+     const decision=await compare(src);
+     out.model=cfg.sha;
+     out.outcome=decision.outcome;
+     if(!decision.map){out.reason='abstained';return out;}
+     out.map=decision.map;
+     if(full&&useNotes)try{visual=clipTensor(square);}catch(e){out.description_error='noVlm';}
    }finally{tile?.delete();square?.delete();src.delete();}
-   if(visual)try{out.description=await describe(visual,progress);}catch(e){console.warn('Visual notes unavailable',e);out.description_error='noVlm';}
+   if(visual)try{out.description=await describe(visual,progress);}catch(e){out.description_error='noVlm';}
    return out;
  }
  return {init,analyze,full};

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="description" content="Compare two skin patterns in research photos with a CNN heat map. This research tool cannot diagnose skin conditions."><title>PANIT v3 · Research imaging</title>
+<meta name="description" content="Compare two skin patterns in research photos with a CNN heat map. This research tool cannot diagnose skin conditions."><title>PANIT</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzkxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjQ3ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggZD0iTTkgMTZ2LTNxMC00IDQtNGgzbTE0IDBoM3E0IDAgNCA0djNtMCAxNHYzcTAgNC00IDRoLTNtLTE0IDBoLTNxLTQgMC00LTR2LTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMTIgMjBsMTEtNiAxMSA2LTExIDZ6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMyAyNWwxMCA1LjVMMzMgMjUiIHN0cm9rZT0iI2EwZWFmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
-<link rel="stylesheet" href="./panit.css?v=48dfa27a5d70">
+<link rel="stylesheet" href="./panit.css?rev=8472c6c6bf61">
 </head>
-<body><noscript>Enable JavaScript to use PANIT v3.</noscript>
+<body><noscript>Enable JavaScript to use PANIT.</noscript>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-scan-line" viewBox="0 0 24 24">
   <path d="M3 7V5a2 2 0 0 1 2-2h2" />
@@ -307,7 +307,7 @@
 
 <header>
  <div class="shell top">
-  <a class="brand" href="#capture"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzkxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjQ3ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggZD0iTTkgMTZ2LTNxMC00IDQtNGgzbTE0IDBoM3E0IDAgNCA0djNtMCAxNHYzcTAgNC00IDRoLTNtLTE0IDBoLTNxLTQgMC00LTR2LTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMTIgMjBsMTEtNiAxMSA2LTExIDZ6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMyAyNWwxMCA1LjVMMzMgMjUiIHN0cm9rZT0iI2EwZWFmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="40" height="40">PANIT <small>v3</small></a>
+  <a class="brand" href="#capture"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzkxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjQ3ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggZD0iTTkgMTZ2LTNxMC00IDQtNGgzbTE0IDBoM3E0IDAgNCA0djNtMCAxNHYzcTAgNC00IDRoLTNtLTE0IDBoLTNxLTQgMC00LTR2LTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMTIgMjBsMTEtNiAxMSA2LTExIDZ6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMyAyNWwxMCA1LjVMMzMgMjUiIHN0cm9rZT0iI2EwZWFmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="40" height="40">PANIT</a>
   <nav>
    
    <a href="#capture" id="nav-capture"><svg class="icon" aria-hidden="true"><use href="#i-scan-line"/></svg><span data-t="capture"></span></a>
@@ -354,7 +354,7 @@
  <div id="mapScale"><span data-t="less"></span><span class="spectrum"></span><span data-t="more"></span></div>
  <p data-t="mapNote"></p>
 </section>
-   <div id="checkline" hidden><label><input type="checkbox" id="reference"><span data-t="affirm"></span></label><label><input type="checkbox" id="wantNotes"><span data-t="optNotes"></span></label></div>
+   <div id="checkline" hidden><label><input type="checkbox" id="reference" autocomplete="off"><span data-t="affirm"></span></label><label><input type="checkbox" id="wantNotes" autocomplete="off"><span data-t="optNotes"></span></label></div>
    <div id="actions">
     <button class="primary" id="camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span data-t="open"></span></button>
     <button class="secondary" id="upload"><svg class="icon" aria-hidden="true"><use href="#i-image-up"/></svg><span data-t="upload"></span></button>
@@ -389,6 +389,16 @@
   </aside>
   <aside class="card results" id="results" hidden aria-live="polite"></aside>
  </div>
+<section class="consentBar" aria-labelledby="choiceTitle">
+ <div class="choiceLead">
+  <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"/></svg></span>
+  <div><h2 id="choiceTitle" data-t="choices"></h2><p id="choiceState"></p></div>
+ </div>
+ <div class="choiceActions">
+  <button type="button" id="reviewConsent" class="link" aria-haspopup="dialog" data-t="reviewConsent"></button>
+  <a class="optionalLink" href="https://panit-participation.ngo-xuan-tu-8097.chatgpt.site/" target="_blank" rel="noopener noreferrer" data-t="detailsLink"></a>
+ </div>
+</section>
 </section>
 <section class="page" id="log" hidden>
  <div class="heading"><div><h1 data-t="log"></h1><p data-t="session"></p></div>
@@ -398,7 +408,7 @@
 <section class="page" id="guide" hidden aria-labelledby="howTitle">
  <div class="heading">
   <div><h1 id="howTitle" data-t="guideTitle"></h1><p data-t="guideIntro"></p></div>
-  <button class="primary" id="back"><span data-t="goCapture"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  <button class="primary" id="back"><span data-t="goCapture"></span></button>
  </div>
  <div class="workspace instructions">
   <ol class="card walkthrough" role="list">
@@ -444,14 +454,26 @@
   <summary data-t="aboutModel"></summary>
   <p id="params"></p><p data-t="dataBody"></p>
  </details>
- <details id="credits"><summary data-t="credit"></summary><p>PANIT_03-3.0 · MobileNetV3Small · ImageNet · Sayed Hossain Jobayer / Skin Diseases Identification (Kaggle, CC BY-NC-SA 4.0) · SCIN / Google Research and contributors · <span data-t="rights"></span></p><p><a style="color:#155acf;text-decoration:underline" href="./NOTICES.txt" target="_blank" rel="noopener" data-t="credit"></a></p></details>
+ <details id="credits"><summary data-t="credit"></summary><p>PANIT · MobileNetV3Small · ImageNet · Sayed Hossain Jobayer / Skin Diseases Identification (Kaggle, CC BY-NC-SA 4.0) · SCIN / Google Research and contributors · <span data-t="rights"></span></p><p><a style="color:#155acf;text-decoration:underline" href="./NOTICES.txt" target="_blank" rel="noopener" data-t="credit"></a></p></details>
 </section>
 <div class="safety"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><div><strong data-t="safety"></strong> <span data-t="notice"></span><span class="bias" data-t="bias"></span></div></div>
-<footer><span>PANIT_03 <b>·</b> <span data-t="prototype"></span></span><span data-t="review"></span></footer>
+<footer><span>PANIT <b>·</b> <span data-t="prototype"></span></span><span data-t="review"></span></footer>
 </main>
+<dialog id="consent" aria-labelledby="consentTitle" aria-describedby="consentLead">
+ <form id="consentForm">
+  <div class="dialogTitle"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h2 id="consentTitle" data-t="choices"></h2></div>
+  <p id="consentLead" data-t="consentLead"></p>
+  <section><h3 data-t="research"></h3><p data-t="researchBody"></p></section>
+  <section><h3 data-t="onDevice"></h3><p data-t="deviceBody"></p></section>
+  <section><h3 data-t="optional"></h3><p data-t="optionalBody"></p><a class="link" href="https://panit-participation.ngo-xuan-tu-8097.chatgpt.site/" target="_blank" rel="noopener noreferrer" data-t="detailsLink"></a></section>
+  <label id="agreeRow"><input id="agree" type="checkbox" required autocomplete="off"><span data-t="agree"></span></label>
+  <p class="withdrawHint" id="withdrawHint" data-t="withdrawHint" hidden></p>
+  <div class="consentActions"><button id="decline" type="button" class="secondary" data-t="decline"></button><button id="accept" type="submit" class="primary" data-t="continue" disabled></button></div>
+ </form>
+</dialog>
 <dialog id="confirmClear"><h2 data-t="clearAsk"></h2><p data-t="clearInfo"></p><div class="tools"><button id="cancel" class="secondary" data-t="cancel"></button><button id="erase" class="primary" data-t="clear"></button></div></dialog>
 
 <script src="./ort.js"></script>
-<script src="./inference.js?v=ad75580b557d"></script>
-<script src="./panit.js?v=8a9a6d4ca060"></script>
+<script src="./inference.js?rev=10597209767a"></script>
+<script src="./panit.js?rev=cc715d4b7c29"></script>
 </body></html>

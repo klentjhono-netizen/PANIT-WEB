@@ -2,10 +2,10 @@ Development records and license links
 Sayed Hossain Jobayer · Skin Diseases Identification v1 · CC BY-NC-SA 4.0
 https://www.kaggle.com/datasets/sayedhossainjobayer/skin-diseases-identification
 https://creativecommons.org/licenses/by-nc-sa/4.0/
-Selected, resized, cropped and augmented photos for a research CNN with two target labels and two internal rejection channels. PANIT v3 model released for noncommercial research under CC BY-NC-SA 4.0. No source photos included.
+Selected, resized, cropped and augmented photos for a research CNN with two target labels and two internal rejection channels. PANIT model released for noncommercial research under CC BY-NC-SA 4.0. No source photos included.
 SCIN • Skin Condition Image Network data used for additional training and evaluation. Selected, resized, cropped and augmented images. No endorsement implied. • Google Research and contributors • https://github.com/google-research-datasets/scin
 
-PANIT v3 • GitHub Pages research demo. Trained Keras network exported to ONNX.
+PANIT • GitHub Pages research demo. Trained Keras network exported to ONNX.
 
 Inter
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)

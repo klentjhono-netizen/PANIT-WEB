@@ -1,7 +1,7 @@
 'use strict';
 // Load versioned runtime assets from this site. All image processing stays in the browser.
 const offline=(()=>{
- const cfg={"preprocessing": "rgb224-full-and-inset160-v3", "field_fraction": 0.6, "detail": 80, "model": "PANIT_03-3.0", "sha": "8090d5ecec41", "gate": "provisional", "limits": {"focus_ratio": 0.06, "brightness_min": 45.0, "brightness_max": 220.0, "under": 0.27, "over": 0.22, "framing": 0.23, "patch": 0.0}, "clip": {"model": "Xenova/clip-vit-base-patch32", "revision": "6b7c523703ae26e39be4b03774966f8571c7f523", "prompt": "visual-1.0", "options": {"color": {"pink": "pink or red areas", "brown": "brown or tan areas", "light": "pale or whitish areas", "mixed": "multiple contrasting colors"}, "texture": {"smooth": "a smooth surface", "rough": "a rough uneven surface"}, "scaling": {"flakes": "visible white flakes on the surface", "noFlakes": "a continuous surface without obvious flakes"}, "border": {"sharpEdge": "a patch with a clearly defined edge", "softEdge": "a patch with a diffuse indistinct edge"}, "distribution": {"one": "one localized patch", "many": "multiple scattered patches", "even": "a uniform appearance across the image"}}}, "cutoffs": [[0.95, 0.85], [0.85, 0.85]], "melVeto": 0.01, "minSupport": [[0.6294, 0.6538], [0.5525, 0.5923]]};
+ const cfg={"preprocessing": "rgb224-full-and-inset160", "field_fraction": 0.6, "detail": 80, "model": "PANIT", "sha": "8090d5ecec41", "gate": "provisional", "limits": {"focus_ratio": 0.06, "brightness_min": 45.0, "brightness_max": 220.0, "under": 0.27, "over": 0.22, "framing": 0.23, "patch": 0.0}, "clip": {"model": "Xenova/clip-vit-base-patch32", "revision": "6b7c523703ae26e39be4b03774966f8571c7f523", "prompt": "visual-1.0", "options": {"color": {"pink": "pink or red areas", "brown": "brown or tan areas", "light": "pale or whitish areas", "mixed": "multiple contrasting colors"}, "texture": {"smooth": "a smooth surface", "rough": "a rough uneven surface"}, "scaling": {"flakes": "visible white flakes on the surface", "noFlakes": "a continuous surface without obvious flakes"}, "border": {"sharpEdge": "a patch with a clearly defined edge", "softEdge": "a patch with a diffuse indistinct edge"}, "distribution": {"one": "one localized patch", "many": "multiple scattered patches", "even": "a uniform appearance across the image"}}}, "melVeto": 0.01, "minSupport": [[0.6294, 0.6538], [0.5525, 0.5923]], "plaqueMin": 0.85, "normalMean": 0.925, "normalMin": 0.65};
  const full=true;
  const spec={...cfg,descriptions:full};
  let network=null,clip=null,cvlib=null,words=null;
@@ -125,42 +125,61 @@ const offline=(()=>{
      return vector;
    }finally{middle?.delete();base.delete();out.delete();}
  }
- async function compare(src){
-   const input=new ort.Tensor('float32',pairedViews(src),[2,160,160,3]);
+ async function branch(pixels){
+   const input=new ort.Tensor('float32',pixels,[2,160,160,3]);
    let res;
    try{
      res=await network.run({rgb:input});
      const {scores,support,cams}=res;
-     if(scores.data.length!==16||support.data.length!==96||cams.data.length!==400 ||
+     if(scores.data.length!==16||support.data.length!==96||cams.data.length!==400||
        ![scores,support,cams].every(x=>x.data.every(Number.isFinite)))throw new Error('Invalid network output');
-     const probs=[0,4,8,12].map(start=>{
-       const row=Array.from(scores.data.slice(start,start+4));
-       const a=row.map(v=>Math.exp(v-Math.max(...row)));
-       const sum=a.reduce((s,v)=>s+v,0);
-       return a.map(v=>v/sum);
-     });
-     // Both branches and both views must support the same target. Neither rejection channel is a diagnosis.
-     for(const k of [0,1]){
-       const match=probs.every((row,i)=>{
-         const head=i>>1,start=i*24+12*k;
-         const similarity=Math.max(...support.data.subarray(start,start+12));
-         return row[k]===Math.max(...row) && row[k]>=cfg.cutoffs[head][k] &&
-           row[2]<=cfg.melVeto && similarity>=cfg.minSupport[head][k];
-       });
-       if(match)return {
-         outcome:k===0?'healthy_skin':'psoriasis',
-         // The two branches use identical spatial coordinates. Average signed maps at each location.
-         map:[0,1].map(i=>Array.from({length:25},(_,j)=>{
-           const a=(4*i+k)*25+j;
-           return (cams.data[a]+cams.data[a+200])*.5;
-         }))
-       };
+     const rows=[0,1,2,3].map(i=>Array.from(scores.data.slice(4*i,4*i+4)));
+     const affinity=[0,1,2,3].map(i=>[0,1].map(k=>{
+       const j=24*i+12*k;
+       return Math.max(...support.data.subarray(j,j+12));
+     }));
+     return {rows,affinity,probs:rows.map(softmax),cams:cams.data.slice()};
+   }finally{input.dispose();if(res)Object.values(res).forEach(x=>x.dispose())}
+ }
+ function softmax(row){
+   const max=Math.max(...row),e=row.map(x=>Math.exp(x-max)),sum=e.reduce((a,b)=>a+b,0);
+   return e.map(x=>x/sum);
+ }
+ function classMaps(a,b,k){
+   return [0,1].map(i=>Array.from({length:25},(_,j)=>{
+     const start=(4*i+k)*25;
+     const left=start+j;
+     let v=(a.cams[left]+a.cams[left+200])*.5;
+     if(b){
+       const right=start+5*Math.floor(j/5)+4-j%5;
+       v=(v+(b.cams[right]+b.cams[right+200])*.5)*.5;
      }
-     return {outcome:'not_detected',map:null};
-   }finally{
-     input.dispose();
-     if(res)Object.values(res).forEach(x=>x.dispose());
+     return v;
+   }));
+ }
+ async function compare(src){
+   const pixels=pairedViews(src),a=await branch(pixels);
+   const no={outcome:'not_detected',map:null};
+   if(a.probs.some(row=>row[2]>cfg.melVeto))return no;
+   if(a.probs.every((row,i)=>row[1]>=cfg.plaqueMin&&a.affinity[i][1]>=cfg.minSupport[i>>1][1])){
+     return {outcome:'psoriasis',map:classMaps(a,null,1)};
    }
+   // Avoid a second pass for photos already excluded by either branch.
+   if(a.probs.some(row=>row[0]<cfg.normalMin))return no;
+   const flipped=new Float32Array(pixels.length);
+   for(let y=0;y<320;y++)for(let x=0;x<160;x++){
+     const j=(y*160+x)*3,i=(y*160+159-x)*3;
+     flipped[i]=pixels[j];flipped[i+1]=pixels[j+1];flipped[i+2]=pixels[j+2];
+   }
+   const b=await branch(flipped);
+   if(b.probs.some(row=>row[2]>cfg.melVeto||row[0]<cfg.normalMin))return no;
+   let total=0;
+   for(let i=0;i<4;i++){
+     if((a.affinity[i][0]+b.affinity[i][0])/2<cfg.minSupport[i>>1][0])return no;
+     total+=softmax(a.rows[i].map((v,j)=>(v+b.rows[i][j])*.5))[0];
+   }
+   if(total/4<cfg.normalMean)return no;
+   return {outcome:'healthy_skin',map:classMaps(a,b,0)};
  }
  function measures(src,tile){
    const mat=resize(src,512),cv=cvlib,gray=new cv.Mat();
@@ -315,7 +334,7 @@ const offline=(()=>{
      square=crop(src);tile=resize(square,cfg.detail);
      const quality=measures(src,tile),issues=failures(quality);
      if(!chart&&(Math.min(src.cols,src.rows)<96||Math.max(src.cols,src.rows)>2.5*Math.min(src.cols,src.rows)))issues.push('shape');
-     out={version:cfg.model,policy:'two-view-v3',preprocessing:cfg.preprocessing,field_fraction:chart?null:cfg.field_fraction,
+     out={version:cfg.model,policy:'panit-consensus',preprocessing:cfg.preprocessing,field_fraction:chart?null:cfg.field_fraction,
        task:chart?'quality_only':'research_comparison',quality,issues,gate:'provisional',
        outcome:chart?'chart':'not_detected',reason:null,model:null,description:null,
        notice:'Research patterns only. No result can confirm healthy skin or diagnose or exclude melanoma, psoriasis or any other disease. Seek prompt clinical assessment for a concerning spot.'};

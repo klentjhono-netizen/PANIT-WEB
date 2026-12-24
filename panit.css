@@ -297,3 +297,84 @@ dialog p{margin:15px 0}
 #evidence{margin:20px 0 14px;border:1px solid #dce5f2;background:white;border-radius:17px;padding:21px 24px}
 #evidence h2{font-size:17px;line-height:1.3}
 #evidence p{font-size:14px;color:#465b7d;margin:8px 0 0;line-height:1.6}
+
+:root{font-size:16px;--sub:#506480;--blue:#135cde}
+body{background:linear-gradient(180deg,#f2f7ff,#f9fbfe 78%)}
+.heading{margin:34px 0 22px;gap:16px}
+.heading p{max-width:76ch;line-height:1.55}
+.heading .chip{flex:none;font-size:14px}
+#art img{height:73%;max-width:78%}
+#fieldHint,.results p,.steps p,.walkthrough p,.guideSide p,.labelHelp p,#evidence p,.private,#modelInfo p,#modelInfo #params,.results .caution{font-size:14px}
+#evidence p,.results .caution{line-height:1.6}
+#evidence{border-left:4px solid #2269db}
+#results .outcome{font-size:clamp(25px,2.2vw,30px);letter-spacing:-.8px}
+#results .resultTitle{font-size:14px}
+#results.neutral .resultTitle{color:#855018}
+#results .caution{margin:18px 0 0}
+#checkline label{font-size:14px}
+#reference,#wantNotes{width:19px;height:19px}
+#checkline label+label{margin-top:12px}
+#actions .primary,#actions .secondary{min-height:48px}
+.consentBar,.choiceLead,.choiceActions,.dialogTitle,.consentActions{display:flex;align-items:center;gap:14px}
+.consentBar{justify-content:space-between;background:white;border:1px solid #d8e3f2;border-radius:17px;margin-top:18px;padding:18px 22px}
+.choiceLead .tile,.dialogTitle .tile{width:42px;height:42px;border-radius:12px;flex:none}
+.choiceLead.accepted .tile{background:#e2f6ef;color:#067356}
+.choiceLead h2{font-size:16px;letter-spacing:-.32px}
+.choiceLead p{font-size:14px;color:#506480;margin-top:3px}
+.choiceActions{gap:20px;flex-wrap:wrap;justify-content:end;flex-shrink:0}
+.optionalLink,.choiceActions .link{font-size:14px;font-weight:620;color:#154fab;min-height:42px;display:inline-flex;align-items:center}
+.optionalLink{padding:9px 15px;border-radius:11px;background:#eef5ff;border:1px solid #cfdef5}
+.optionalLink:hover{background:#e1edff}
+#consent{width:min(550px,94%);max-width:94%;max-height:92dvh;padding:0;overscroll-behavior:contain;box-shadow:0 22px 80px #061b4644}
+#consent::backdrop{background:rgba(5,21,48,.59);backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+#consentForm{padding:26px}
+#consent h2{font-size:23px;line-height:1.23;letter-spacing:-.6px}
+#consent section h3{font-size:15px;margin:0}
+#consent section{margin:16px 0}
+#consent section .link{font-size:14px;min-height:30px}
+#consent p{font-size:14px;color:#455b7b;margin:4px 0;line-height:1.5}
+#consent #consentLead{margin:14px 0;font-size:15px}
+#agreeRow{display:flex;align-items:flex-start;gap:11px;color:#163865;background:#edf5ff;border-radius:12px;padding:14px;font-weight:520;font-size:14px;cursor:pointer}
+#agree{margin:1px 0 0;flex-shrink:0;width:20px;height:20px;accent-color:var(--blue)}
+.consentActions{margin-top:18px;justify-content:flex-end}
+.consentActions button{min-height:46px}
+#consent #withdrawHint{background:#ffefdf;padding:12px;border-radius:10px;color:#723d11}
+#results summary{padding:4px 0}
+.safety{margin-top:20px}
+footer{padding:20px 2px 24px}
+@media(max-width:1000px){.choiceActions{gap:10px;flex-shrink:1}.consentBar{padding:16px;gap:14px}.choiceLead{max-width:53%}}
+@media(max-width:800px){
+ .heading{margin:22px 0 15px;gap:10px}
+ .heading .chip{font-size:13px}
+ .choiceLead{max-width:100%}
+ .consentBar{align-items:stretch;flex-direction:column;gap:11px;padding:16px}
+ .choiceActions{justify-content:space-between;column-gap:16px;row-gap:4px}
+ .choiceActions .link,.optionalLink{font-size:14px}
+ #actions button{line-height:1.22}
+ #art img{height:65%}
+ .results{min-width:0}
+}
+@media(max-width:495px){
+ #consentForm{padding:19px}
+ #consent h2{font-size:21px}
+ .consentActions button{flex:1;line-height:1.24}
+ .choiceLead .tile{width:35px;height:35px}
+ .consentActions{gap:9px}
+ .heading .chip{min-height:34px}
+ .fileinfo{font-size:13px}
+ nav a{font-size:13px}
+ .choiceActions .link,.optionalLink{min-height:41px}
+ .optionalLink{padding:8px 10px}
+ .choiceLead{gap:11px}
+ .view{aspect-ratio:1.42}
+ #actions button{font-size:14px}
+}
+@media(max-width:380px){
+ nav a .icon{display:none}
+ .choiceActions{flex-direction:column;align-items:stretch;gap:3px}
+ .choiceActions>*{justify-content:center}
+ .heading h1{font-size:26px}
+ .shell{width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

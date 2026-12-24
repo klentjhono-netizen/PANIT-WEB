@@ -4,10 +4,10 @@ const labels={
     "capture": "Capture",
     "log": "Session log",
     "guide": "How to use",
-    "heading": "Image capture",
-    "intro": "Compare an approved research photo with two skin patterns. Never use PANIT to check a personal skin concern.",
+    "heading": "Skin pattern check",
+    "intro": "Compare an approved reference with psoriasis and healthy skin examples. Other conditions can look similar.",
     "connecting": "Loading model…",
-    "ready": "Research mode · v3",
+    "ready": "Model ready",
     "qualityOnly": "Image quality only",
     "off": "Camera off",
     "rear": "Rear camera",
@@ -43,7 +43,7 @@ const labels={
     "prototype": "Research prototype",
     "review": "Quality thresholds and translations await review.",
     "data": "Image handling",
-    "dataBody": "GitHub Pages serves the app and its models. It can log page and file requests. Your browser processes reference images locally. PANIT sends no photos, scores or session records to a server. Reloading clears the log. Use only approved study references.",
+    "dataBody": "GitHub Pages serves the app and may log file requests. Photos and screening results are processed in this tab. The optional contact form runs separately and opens only when you follow its link.",
     "session": "This tab keeps measurements until you refresh or close it. No photos are included.",
     "clear": "Clear log",
     "csv": "Export CSV",
@@ -63,7 +63,7 @@ const labels={
     "chartTip": "This chart tests the quality checks only. The classifier and visual notes stay off.",
     "check": "Check quality",
     "result": "Analysis result",
-    "resultTip": "This tool checks images for research. It cannot tell whether a spot is safe.",
+    "resultTip": "This research comparison cannot tell you whether a spot is safe.",
     "modelOutput": "Research pattern match",
     "passed": "Quality checks passed",
     "chartOnly": "Test chart only. No classification or AI description was requested.",
@@ -122,7 +122,7 @@ const labels={
     "prepareTitle": "Set up your reference",
     "prepareBody": "On {capture}, wait for {ready}. Choose {free} if you hold the phone or {hood} if you use the fixed mount. Lay the print flat in even light and turn off the flash.",
     "imageTitle": "Take or upload a photo",
-    "imageBody": "Select {open}, allow access and center the skin detail. Keep the whole frame free of labels. Use {snap} or select {upload} for a JPG, PNG or WebP up to 12 MB.",
+    "imageBody": "Select {open} or {upload}. Review {choices} and select {continue} if you agree. Center one skin detail with no labels or borders in the photo. Use {snap} or choose a JPG, PNG or WebP up to 12 MB.",
     "analyzeTitle": "Check the image",
     "analyzeBody": "Check the focus. Choose {retake} if needed. Confirm you have an approved reference and select {run}.",
     "readTitle": "Read the result",
@@ -140,9 +140,9 @@ const labels={
     "psoriasis": "Psoriasis",
     "healthy_skin": "Healthy skin",
     "not_detected": "Not detected",
-    "normalExplain": "The photo resembles examples labeled as normal. This cannot confirm healthy skin.",
+    "normalExplain": "This resembles photos labeled as normal. Healthy skin is a research label. You could still have a skin condition.",
     "psoriasisExplain": "The photo resembles psoriasis examples. Other conditions can look similar.",
-    "abstained": "Neither pattern matched reliably. PANIT missed 99 of 110 psoriasis examples in testing. A skin condition could still be present.",
+    "abstained": "Neither pattern matched reliably. This may be another condition or a missed example. PANIT missed 99 of 110 psoriasis images in testing.",
     "qualityFail": "Image quality prevented a reliable comparison. No skin assessment was made.",
     "shape": "Use at least 96 pixels on each side and avoid very narrow photos.",
     "heatMap": "Heat map",
@@ -152,17 +152,36 @@ const labels={
     "mapNote": "Warmer colors show where the CNN found stronger support for this match. The map is approximate. It cannot locate disease or measure severity.",
     "standalone": "This file processes images on your device. Refreshing the page clears the log.",
     "evidenceTitle": "How often PANIT matched",
-    "evidence": "In a 1,053-image research test, PANIT matched 11 of 110 psoriasis examples and 59 of 107 normal examples. One eczema image was labeled Psoriasis. All 315 melanoma examples returned Not detected, including 183 blocked by image quality.",
-    "evidenceLimit": "PANIT missed all 17 psoriasis examples in a separate SCIN check. A match can be wrong. Never rely on this tool to decide whether to seek care."
+    "evidence": "PANIT matched 11 of 110 psoriasis examples and 65 of 107 normal examples in a 1,053-image test. It labeled one eczema image as Psoriasis. All 315 melanoma examples returned Not detected, including 183 stopped by quality checks.",
+    "evidenceLimit": "PANIT missed all 17 psoriasis examples in a separate SCIN check. It also withheld labels on 100 additional images of other conditions, including 40 stopped by quality checks. The model can still give false matches. Seek care for any concerning spot.",
+    "choices": "Consent & privacy",
+    "reviewConsent": "Review consent",
+    "detailsLink": "Optional details",
+    "inactiveChoice": "Review the terms before using a photo. Personal details are optional.",
+    "activeChoice": "Consent is active for this tab. You can withdraw at any time.",
+    "consentLead": "Review how PANIT uses your image before opening the camera or choosing a file.",
+    "research": "For research references only",
+    "researchBody": "Use only approved images with no identifying details. PANIT missed 99 of 110 psoriasis examples. No result can diagnose a condition or rule out melanoma.",
+    "onDevice": "Your photo stays on this device",
+    "deviceBody": "Your browser processes the image. The session log holds results until you clear it, withdraw or reload. Saved downloads remain on your device.",
+    "optional": "Optional study contact for adults",
+    "optionalBody": "A separate form lets you share a nickname, age range or email with the study owner. It encrypts those details and excludes photos and results. You can skip it.",
+    "agree": "I agree to local image processing for this research session. I understand the limits of the results.",
+    "decline": "Cancel",
+    "continue": "Continue",
+    "closeChoice": "Done",
+    "withdraw": "Withdraw & clear",
+    "withdrawHint": "Withdrawing clears this photo and session log. To delete optional details already sent, use the private deletion code in the separate form.",
+    "offlineBody": "Images and results stay on this device. The optional contact link opens a separate form online."
   },
   "fil": {
     "capture": "Kunan",
     "log": "Tala ng sesyon",
     "guide": "Paano gamitin",
-    "heading": "Pagkuha ng larawan",
-    "intro": "Ihambing ang aprubadong larawan sa dalawang anyo ng balat. Huwag gamitin para sa sariling kondisyon ng balat.",
+    "heading": "Pagsuri ng anyo ng balat",
+    "intro": "Ihambing ang aprubadong larawan sa mga halimbawa ng psoriasis at malusog na balat. Maaaring magkahawig ang iba’t ibang kondisyon.",
     "connecting": "Inihahanda ang modelo…",
-    "ready": "Para sa pag-aaral · v3",
+    "ready": "Handa ang modelo",
     "qualityOnly": "Kalidad lang ng larawan",
     "off": "Patay ang kamera",
     "rear": "Kamera sa likod",
@@ -198,7 +217,7 @@ const labels={
     "prototype": "Prototipong pananaliksik",
     "review": "Susuriin pa ang mga pamantayan at salin.",
     "data": "Paghawak ng larawan",
-    "dataBody": "Maaaring itala ng GitHub Pages ang mga kahilingan para sa app at modelo. Dito lang sa device sinusuri ang larawan. Walang larawan, resulta o tala ng sesyon na ipinapadala sa server. Mawawala ang tala kapag ni-reload ang tab. Walang larawan sa na-export na tala. Aprubadong reperensiya lang ang gamitin. Huwag gumamit ng litrato ng pasyente.",
+    "dataBody": "Nasa GitHub Pages ang app at maaaring maitala ang pagkuha ng mga file. Dito lang sinusuri ang larawan at resulta. Hiwalay ang opsyonal na form.",
     "session": "Nasa tab na ito ang sukat hanggang i-refresh o isara ito. Walang larawan sa tala.",
     "clear": "Burahin ang tala",
     "csv": "I-export ang CSV",
@@ -218,7 +237,7 @@ const labels={
     "chartTip": "Para sa kalidad lang ang tsart. Walang pag-uuri o paglalarawan.",
     "check": "Suriin ang kalidad",
     "result": "Resulta ng pagsusuri",
-    "resultTip": "Para sa pananaliksik lang ito. Hindi nito masasabi kung ligtas ang isang batik sa balat.",
+    "resultTip": "Hindi nito masasabi kung ligtas ang isang batik.",
     "modelOutput": "Paghahambing sa pag-aaral",
     "passed": "Pumasa sa kalidad",
     "chartOnly": "Tsart lang. Walang pag-uuri o paglalarawan ng AI.",
@@ -277,7 +296,7 @@ const labels={
     "prepareTitle": "Ihanda ang reperensiya",
     "prepareBody": "Sa {capture}, hintaying lumabas ang {ready}. Piliin ang {free} kung hawak mo ang telepono o {hood} kung nakakabit ito sa patungan. Ilatag ang nakaimprentang larawan sa pantay na liwanag at patayin ang flash.",
     "imageTitle": "Kumuha o mag-upload ng litrato",
-    "imageBody": "Piliin ang {open}, payagan ang camera at igitna ang balat. Iwasan ang teksto. Piliin ang {snap} o {upload} para sa JPG, PNG o WebP hanggang 12 MB.",
+    "imageBody": "Piliin ang {open} o {upload}. Basahin ang {choices} at piliin ang {continue} kung sumasang-ayon. Igitna ang balat. Gamitin ang {snap} o pumili ng JPG, PNG o WebP hanggang 12 MB.",
     "analyzeTitle": "Suriin ang larawan",
     "analyzeBody": "Suriin ang linaw. Piliin ang {retake} kung kailangan. Kumpirmahing aprubado ang larawan at piliin ang {run}.",
     "readTitle": "Basahin ang resulta",
@@ -295,9 +314,9 @@ const labels={
     "psoriasis": "Psoriasis",
     "healthy_skin": "Malusog na balat",
     "not_detected": "Walang natukoy",
-    "normalExplain": "Kahawig ito ng mga larawang may markang normal. Hindi nito makukumpirmang malusog ang balat.",
+    "normalExplain": "Kahawig ito ng larawang may label na normal. Maaaring may kondisyon pa rin sa balat.",
     "psoriasisExplain": "Kahawig ito ng mga halimbawa ng psoriasis. Maaaring magkamukha ang iba’t ibang kondisyon.",
-    "abstained": "Walang sapat na tugma. Hindi natukoy ng PANIT ang 99 sa 110 halimbawa ng psoriasis. Posibleng may kondisyon pa rin sa balat.",
+    "abstained": "Walang sapat na tugma. Maaaring ibang kondisyon ito o may nakaligtaan ang modelo. Hindi nito natukoy ang 99 sa 110 psoriasis.",
     "qualityFail": "Hindi sapat ang kalidad ng larawan para sa paghahambing. Hindi nasuri ang balat.",
     "shape": "Gumamit ng hindi bababa sa 96 pixel sa bawat gilid. Iwasan ang masyadong makitid na larawan.",
     "heatMap": "Heat map",
@@ -307,17 +326,36 @@ const labels={
     "mapNote": "Mas mainit na kulay ang tanda ng mas malakas na tugma sa CNN. Tantiya lang ang mapa. Hindi nito matutukoy ang lokasyon o tindi ng sakit.",
     "standalone": "Sa device na ito sinusuri ang mga larawan. Mabubura ang tala kapag ni-refresh ang pahina.",
     "evidenceTitle": "Mga resulta ng pagsubok",
-    "evidence": "Sa pagsubok ng 1,053 larawan, tumugma ang 11 sa 110 halimbawa ng psoriasis at 59 sa 107 normal. Isang eczema ang napagkamalang psoriasis. Walang natukoy sa 315 halimbawa ng melanoma, kabilang ang 183 na hindi pumasa sa kalidad.",
-    "evidenceLimit": "Hindi natukoy ang 17 halimbawa ng psoriasis mula sa hiwalay na pagsusuri sa SCIN. Maaaring magkamali ang PANIT. Huwag itong gawing batayan ng pagpapatingin."
+    "evidence": "Sa 1,053 larawan, tumugma ang 11 sa 110 psoriasis at 65 sa 107 normal. Isang eczema ang napagkamalang psoriasis. Walang natukoy sa 315 melanoma, kabilang ang 183 na hindi pumasa sa kalidad.",
+    "evidenceLimit": "Hindi nito natukoy ang 17 halimbawa ng psoriasis sa hiwalay na SCIN test. Walang label ang 100 pang larawan ng ibang kondisyon. Sa mga ito, 40 ang hindi pumasa sa kalidad. Maaari pa ring magkamali. Magpatingin kung may nakakabahalang batik.",
+    "choices": "Pahintulot at privacy",
+    "reviewConsent": "Tingnan ang pahintulot",
+    "detailsLink": "Opsyonal na detalye",
+    "inactiveChoice": "Basahin ang mga tuntunin bago gumamit ng larawan. Opsyonal ang personal na detalye.",
+    "activeChoice": "May pahintulot sa tab na ito. Maaari mo itong bawiin anumang oras.",
+    "consentLead": "Basahin kung paano gagamitin ang larawan bago magbukas ng camera o pumili ng file.",
+    "research": "Para lang sa pag-aaral",
+    "researchBody": "Aprubadong larawan lang na walang pagkakakilanlan. Hindi natukoy ng PANIT ang 99 sa 110 halimbawa ng psoriasis. Hindi ito makapagbibigay ng diagnosis o makapagsisigurong walang melanoma.",
+    "onDevice": "Sa device lang ang larawan",
+    "deviceBody": "Sa browser sinusuri ang larawan. Mananatili ang tala hanggang burahin, bawiin ang pahintulot o i-reload ang pahina. Mananatili ang mga na-download na file.",
+    "optional": "Opsyonal na pakikipag-ugnayan para sa 18 pataas",
+    "optionalBody": "Maaari mong ibahagi ang palayaw, saklaw ng edad o email sa may-ari sa hiwalay na form sa Ingles. Naka-encrypt ang detalye. Hindi kasama ang larawan o resulta. Maaari itong laktawan.",
+    "agree": "Pumapayag ako na suriin ng device ang larawan para sa sesyong ito. Nauunawaan ko ang limitasyon ng resulta.",
+    "decline": "Kanselahin",
+    "continue": "Magpatuloy",
+    "closeChoice": "Tapos na",
+    "withdraw": "Bawiin at burahin",
+    "withdrawHint": "Mabubura ang larawan at tala kapag binawi ang pahintulot. Gamitin ang pribadong code sa hiwalay na form para burahin ang ipinadalang detalye.",
+    "offlineBody": "Nananatili sa device ang larawan at resulta. Kailangan ng internet para sa hiwalay na form."
   },
   "ceb": {
     "capture": "Kuha",
     "log": "Talaan sa sesyon",
     "guide": "Unsaon paggamit",
-    "heading": "Pagkuha og hulagway",
-    "intro": "Itandi ang gitugot nga hulagway sa duha ka hitsura sa panit. Ayaw gamita sa kaugalingong problema sa panit.",
+    "heading": "Pagsusi sa hitsura sa panit",
+    "intro": "Itandi ang gitugot nga hulagway sa mga pananglitan sa psoriasis ug himsog nga panit. Mahimong susama ang laing mga kondisyon.",
     "connecting": "Giandam ang modelo…",
-    "ready": "Alang sa pagtuon · v3",
+    "ready": "Andam ang modelo",
     "qualityOnly": "Kalidad ra sa hulagway",
     "off": "Naka-off ang kamera",
     "rear": "Kamera sa likod",
@@ -353,7 +391,7 @@ const labels={
     "prototype": "Prototipo sa panukiduki",
     "review": "Susihon pa ang mga sukdanan ug hubad.",
     "data": "Pagdumala sa hulagway",
-    "dataBody": "Mahimong irekord sa GitHub Pages ang mga hangyo alang sa app ug modelo. Sa kini nga device ra susihon ang hulagway. Walay hulagway, resulta o talaan sa sesyon nga ipadala sa server. Mawala ang talaan kon i-reload ang tab. Walay litrato sa gi-export nga talaan. Aprubadong reperensiya lang ang gamita. Ayaw paggamit og hulagway sa pasyente.",
+    "dataBody": "Ang GitHub Pages mahimong motala sa pagkuha sa file. Niining tab lang ang hulagway ug resulta. Lahi ang opsyonal nga porma.",
     "session": "Magpabilin sa tab ang sukod hangtod i-refresh o sirad-an. Walay litrato sa talaan.",
     "clear": "Hawani ang talaan",
     "csv": "I-export ang CSV",
@@ -373,7 +411,7 @@ const labels={
     "chartTip": "Alang sa kalidad lang ang tsart. Walay pagklase o paghulagway.",
     "check": "Susihon ang kalidad",
     "result": "Resulta sa pagsusi",
-    "resultTip": "Alang ra kini sa pagtuon. Dili kini makasulti kon luwas ba ang usa ka marka sa panit.",
+    "resultTip": "Dili niini masulti kon luwas ang usa ka marka.",
     "modelOutput": "Pagtandi sa pagtuon",
     "passed": "Napasar sa kalidad",
     "chartOnly": "Tsart lang. Walay pagklase o paghulagway sa AI.",
@@ -432,7 +470,7 @@ const labels={
     "prepareTitle": "Andama ang reperensiya",
     "prepareBody": "Sa {capture}, hulata nga makita ang {ready}. Pilia ang {free} kon nagkupot ka sa telepono o {hood} kon naa kini sa patunganan. Ipatag ang giimprentang hulagway sa patas nga kahayag ug palonga ang flash.",
     "imageTitle": "Pagkuha o pag-upload og litrato",
-    "imageBody": "Pilia ang {open}, tugoti ang camera ug isentro ang panit. Likayi ang teksto. Pilia ang {snap} o {upload} para sa JPG, PNG o WebP hangtod 12 MB.",
+    "imageBody": "Pilia ang {open} o {upload}. Basaha ang {choices} ug pilia ang {continue} kon mouyon ka. Isentro ang panit. Pilia ang {snap} o pilia ang JPG, PNG o WebP hangtod 12 MB.",
     "analyzeTitle": "Susiha ang hulagway",
     "analyzeBody": "Susiha ang katin-aw. Pilia ang {retake} kon kinahanglan. Pamatuod nga gitugot ang hulagway ug pilia ang {run}.",
     "readTitle": "Basaha ang resulta",
@@ -450,9 +488,9 @@ const labels={
     "psoriasis": "Psoriasis",
     "healthy_skin": "Himsog nga panit",
     "not_detected": "Walay nakita",
-    "normalExplain": "Susama kini sa mga hulagway nga gimarkahang normal. Dili kini makapamatuod nga himsog ang panit.",
+    "normalExplain": "Susama kini sa mga hulagway nga gimarkahang normal. Posible gihapon ang sakit sa panit.",
     "psoriasisExplain": "Susama kini sa mga pananglitan sa psoriasis. Mahimong pareho ang hitsura sa ubang kondisyon.",
-    "abstained": "Walay kasaligang tugma. Wala makit-i sa PANIT ang 99 sa 110 ka pananglitan sa psoriasis. Posible gihapon ang sakit sa panit.",
+    "abstained": "Walay kasaligang tugma. Posibleng laing kondisyon o wala kini makit-i sa modelo. Wala niini makita ang 99 sa 110 ka psoriasis.",
     "qualityFail": "Kulang ang kalidad sa hulagway para itandi. Wala masusi ang panit.",
     "shape": "Gamita ang labing menos 96 pixel matag kilid ug likayi ang pig-ot nga hulagway.",
     "heatMap": "Heat map",
@@ -462,8 +500,27 @@ const labels={
     "mapNote": "Ang mas init nga kolor nagpakita og mas kusog nga tugma sa CNN. Banabana ra ang mapa. Dili niini matino ang lokasyon o kagrabe sa sakit.",
     "standalone": "Sa imong device gisusi ang mga hulagway. Mawala ang tala kon i-refresh ang panid.",
     "evidenceTitle": "Mga resulta sa pagsulay",
-    "evidence": "Sa 1,053 ka hulagway, 11 sa 110 nga psoriasis ug 59 sa 107 nga normal ang mitugma. Usa ka eczema ang nasaypan og psoriasis. Walay nakita sa 315 ka melanoma, lakip ang 183 nga wala kapasar sa kalidad.",
-    "evidenceLimit": "Wala makit-i ang tanang 17 ka psoriasis sa laing pagsulay sa SCIN. Mahimong masayop ang PANIT. Ayaw kini ibase sa pagdesisyon nga magpakonsulta."
+    "evidence": "Sa 1,053 ka hulagway, 11 sa 110 ka psoriasis ug 65 sa 107 ka normal ang mitugma. Usa ka eczema ang nasaypan og psoriasis. Walay nakita sa 315 ka melanoma, lakip ang 183 nga wala kapasar sa kalidad.",
+    "evidenceLimit": "Wala makit-i ang tanang 17 ka psoriasis sa laing pagsulay sa SCIN. Walay label ang 100 pa ka hulagway sa ubang kondisyon. Wala kapasar sa kalidad ang 40 niini. Mahimong masayop ang resulta. Pagpakonsulta kon may kabalaka.",
+    "choices": "Pagtugot ug pribasiya",
+    "reviewConsent": "Tan-awa ang pagtugot",
+    "detailsLink": "Opsyonal nga detalye",
+    "inactiveChoice": "Basaha ang mga lagda una mogamit og hulagway. Opsyonal ang personal nga detalye.",
+    "activeChoice": "Aktibo ang pagtugot dinhi sa tab. Mahimo nimong bawion bisan kanus-a.",
+    "consentLead": "Basaha kon unsaon paggamit ang hulagway sa dili pa moabli sa camera o mopili og file.",
+    "research": "Alang lang sa pagtuon",
+    "researchBody": "Gamita lang ang gitugot nga hulagway nga walay ilhanan. Wala makita sa PANIT ang 99 sa 110 ka psoriasis. Dili kini makadayagnos o makasiguro nga walay melanoma.",
+    "onDevice": "Anhi ra sa device ang hulagway",
+    "deviceBody": "Sa browser ang pagsusi. Magpabilin ang tala hangtod papason, bawion ang pagtugot o i-reload. Magpabilin ang mga gi-download nga file.",
+    "optional": "Opsyonal nga kontak para sa 18 pataas",
+    "optionalBody": "Mahimong ipaambit ang angga, sakop sa edad o email sa tag-iya sa laing porma sa Ingles. Gi-encrypt ang detalye. Walay hulagway o resulta nga iapil. Mahimo kining laktawan.",
+    "agree": "Mosugot ko sa pagsusi sa hulagway dinhi sa device alang niini nga sesyon. Nasabtan nako ang limitasyon sa resulta.",
+    "decline": "Kansela",
+    "continue": "Padayon",
+    "closeChoice": "Human",
+    "withdraw": "Bawion ug papason",
+    "withdrawHint": "Mapapas ang hulagway ug tala kon bawion ang pagtugot. Gamita ang pribadong code sa porma aron mapapas ang gipadalang detalye.",
+    "offlineBody": "Dinhi ra sa device ang hulagway ug resulta. Kinahanglan og internet sa laing porma."
   }
 };
 'use strict';
@@ -530,6 +587,49 @@ function setMap(maps){
 $('showHeat').onchange=updateHeat;
 $('intensity').oninput=updateHeat;
 new ResizeObserver(updateHeat).observe($('view'));
+let permitted=false,pendingAction=null,analysisId=0;
+const consentDialog=$('consent');
+function refreshChoice(){
+  $('choiceState').textContent=t(permitted?'activeChoice':'inactiveChoice');
+  $('choiceTitle').parentNode.parentNode.classList.toggle('accepted',permitted);
+  $('agreeRow').hidden=permitted;
+  $('agree').required=!permitted;
+  $('withdrawHint').hidden=!permitted;
+  $('decline').textContent=t(permitted?'withdraw':'decline');
+  $('accept').textContent=t(permitted?'closeChoice':'continue');
+  $('accept').disabled=!permitted&&!$('agree').checked;
+}
+function requestConsent(next){
+  if(permitted&&next){next();return}
+  pendingAction=next||null;
+  $('agree').checked=false;refreshChoice();
+  if(!consentDialog.open)consentDialog.showModal();
+  consentDialog.scrollTop=0;
+}
+function clearSession(){
+  ++analysisId;permitted=false;pendingAction=null;
+  records=[];seq=0;
+  if(consentDialog.open)consentDialog.close();
+  $('agree').checked=false;
+  $('results').replaceChildren();
+  $('picker').value='';$('native').value='';
+  discard();
+}
+$('reviewConsent').onclick=()=>requestConsent(null);
+$('agree').onchange=refreshChoice;
+$('decline').onclick=()=>{
+  if(permitted)clearSession();
+  else {pendingAction=null;consentDialog.close()}
+};
+consentDialog.addEventListener('cancel',()=>{pendingAction=null});
+$('consentForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!permitted&&!$('agree').checked)return;
+ const action=pendingAction;pendingAction=null;permitted=true;
+ consentDialog.close();refreshChoice();
+ action?.();
+};
+
 function updateField(){
   const live=step==='live';
   const element=live?$('video'):$('preview');
@@ -600,10 +700,11 @@ function render(){
   show('tryAgain',startupFailed);show('message',!!error||startupFailed); $('message').textContent=startupFailed?t('loadError'):error?t(error):'';
   if(done) renderResult();
   updateHeat();
-  renderLog();
+  renderLog();refreshChoice();
 }
 function renderResult(){
   const r=result, failed=r.issues.length>0;
+  $('results').classList.toggle('neutral',r.outcome==='not_detected');
   const abstain=r.outcome==='not_detected';
   let html='<div class="resultTitle">'+icon(abstain||failed?'triangle-alert':chart?'flask-conical':'layers')+t(chart?'chartTitle':'modelOutput')+'</div>';
   html+='<div class="outcome">'+t(outcome(r))+'</div>';
@@ -632,7 +733,7 @@ function renderLog(){
     $('records').innerHTML='<div class="empty"><span class="tile">'+icon('history')+'</span><h2>'+t('empty')+'</h2><p>'+t('emptyBody')+'</p></div>';
     return;
   }
-  $('records').innerHTML=records.slice().reverse().map(r=>'<div class="row"><span class="tile">'+icon(r.chart?'flask-conical':'scan')+'</span><div><strong>#'+r.id+' · '+t(outcome(r))+'</strong><p>'+t(r.chart?'chartTitle':r.mode==='C0'?'free':'hood')+' · PANIT v3'+'</p></div><button data-save="'+r.id+'" class="link">'+icon('download')+t('export')+'</button></div>').join('');
+  $('records').innerHTML=records.slice().reverse().map(r=>'<div class="row"><span class="tile">'+icon(r.chart?'flask-conical':'scan')+'</span><div><strong>#'+r.id+' · '+t(outcome(r))+'</strong><p>'+t(r.chart?'chartTitle':r.mode==='C0'?'free':'hood')+' · PANIT'+'</p></div><button data-save="'+r.id+'" class="link">'+icon('download')+t('export')+'</button></div>').join('');
 }
 function stop(){
   ++streamRequest;
@@ -640,11 +741,13 @@ function stop(){
   stream=null; $('video').srcObject=null;
 }
 function discard(){
+  analysisId++;
   setMap(null);
   stop();
   $('preview').onerror=null;if(url)URL.revokeObjectURL(url);
   url=null; blob=null; chart=false; error=''; result=null; step='idle';
   if($('wantNotes'))$('wantNotes').checked=false;
+  $('results').replaceChildren();
   $('preview').removeAttribute('src'); $('reference').checked=false;
   render();
 }
@@ -656,6 +759,7 @@ function route(){
     if(page===dest)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   if(dest!=='capture' && step==='live')discard();
+  if(dest!=='capture'&&consentDialog.open){pendingAction=null;consentDialog.close();}
   window.scrollTo(0,0);
 }
 function focusView(){
@@ -664,6 +768,7 @@ function focusView(){
   }
 }
 async function camera(){
+  if(!permitted){requestConsent(camera);return}
   stop(); error='';
   const request=streamRequest;
   if(!navigator.mediaDevices?.getUserMedia){
@@ -695,6 +800,7 @@ async function camera(){
 }
 function reviewFile(file,isChart=false){
   if(!file||step==='busy')return;
+  if(!isChart&&!permitted){requestConsent(()=>reviewFile(file));return}
   discard();
   if(file.size>12*1024*1024)error='tooLarge';
   else if(!['image/jpeg','image/png','image/webp'].includes(file.type))error='invalid';
@@ -736,18 +842,23 @@ function sample(){
   c.toBlob(file=>reviewFile(file,true),'image/png');
 }
 async function run(){
+  if(!chart&&!permitted)return;
   if(!statusData||step!=='review'||!blob||(!chart&&!$('reference').checked))return;
+  const request=++analysisId;
   error='';step='busy';render();
   try{
     await new Promise(resolve=>setTimeout(resolve,32));
+    if(request!==analysisId)return;
     const data=await offline.analyze($('preview'),blob,chart,$('wantNotes')?.checked||false,
       s=>{$('working').textContent=t('loadingNotes')+' '+s;});
     // Do not accept responses from stale classifier scripts or older servers.
-    if(data.policy!=='two-view-v3')throw new Error('failed');
+    if(request!==analysisId)return;
+    if(data.policy!=='panit-consensus')throw new Error('failed');
     const maps=data.map;delete data.map;
     result={...data,mode,chart,language:lang,id:++seq};
     records.push(result);step='done';setMap(maps);
   }catch(e){
+    if(request!==analysisId)return;
     console.warn('Analysis failed',e);error=['invalid','tooLarge'].includes(e.message)?e.message:'failed';step='review';
   }
   render();focusView();
@@ -758,12 +869,12 @@ function download(text,name,mime){
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
 function save(r){
-  download(JSON.stringify({...r,display_language:lang,english:caption(r,'en'),localized:caption(r,lang),safety:t('notice')+' '+t('bias')},null,2),'PANIT-v3-'+r.id+'.json','application/json');
+  download(JSON.stringify({...r,display_language:lang,english:caption(r,'en'),localized:caption(r,lang),safety:t('notice')+' '+t('bias')},null,2),'PANIT-'+r.id+'.json','application/json');
 }
 function csv(){
   const rows=records.map(r=>({id:r.id,mode:r.mode,chart:r.chart,policy:r.policy,gate:r.gate,issues:r.issues.join('/'),...r.quality,version:r.version,task:r.task,preprocessing:r.preprocessing,field_fraction:r.field_fraction,model:r.model,outcome:r.outcome,reason:r.reason,language:r.language,vlm:r.description?.model,revision:r.description?.revision,prompt:r.description?.prompt,english:caption(r,'en'),localized:caption(r,r.language),safety:r.notice}));
   const quote=value=>'"'+String(value??'').replaceAll('"','""')+'"';
-  download('\ufeff'+[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(quote).join(',')).join('\r\n'),'PANIT-v3-session.csv','text/csv;charset=utf-8');
+  download('\ufeff'+[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(quote).join(',')).join('\r\n'),'PANIT-session.csv','text/csv;charset=utf-8');
 }
 $('language').onchange=e=>{lang=e.target.value;render();};
 $('free').onclick=()=>{mode='C0';render();};
@@ -777,7 +888,7 @@ $('guideChart').onclick=()=>{
 };
 $('camera').onclick=()=>{rear=true;camera();};
 $('flip').onclick=()=>{rear=!rear;camera();};
-$('upload').onclick=()=>$('picker').click();
+$('upload').onclick=()=>requestConsent(()=>$('picker').click());
 for(const id of ['picker','native'])$(id).onchange=e=>{reviewFile(e.target.files[0]);e.target.value='';};
 $('reference').onchange=()=>{$('run').disabled=!statusData||!$('reference').checked;};
 $('snap').onclick=snap;$('sample').onclick=sample;
@@ -789,7 +900,7 @@ $('clear').onclick=()=>$('confirmClear').showModal();
 $('cancel').onclick=()=>$('confirmClear').close();
 $('erase').onclick=()=>{records=[];if(step==='done')discard();renderLog();$('confirmClear').close();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&step==='live')discard();});
-window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',clearSession);
 window.addEventListener('hashchange',route);
 $('view').ondragover=e=>{e.preventDefault();if(step==='idle')$('view').classList.add('drag');};
 $('view').ondragleave=()=>$('view').classList.remove('drag');
@@ -798,4 +909,4 @@ $('view').ondrop=e=>{e.preventDefault();$('view').classList.remove('drag');if(st
 let startupFailed=false;
 $('tryAgain').onclick=()=>location.reload();
 route();render();
-offline.init().then(data=>{statusData=data;render();}).catch(e=>{console.error('PANIT v3 could not start',e);startupFailed=true;render();});
+offline.init().then(data=>{statusData=data;render();}).catch(e=>{console.error('PANIT could not start',e);startupFailed=true;render();});

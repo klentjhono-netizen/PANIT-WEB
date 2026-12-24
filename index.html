@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="description" content="Compare approved skin reference images in your browser with PANIT v2, a noncommercial research prototype."><title>PANIT v2 · Research imaging</title>
+<meta name="description" content="Check photo quality and replay registered PANIT study regions. This research tool cannot diagnose skin conditions."><title>PANIT v2.1 · Research imaging</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzkxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjQ3ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggZD0iTTkgMTZ2LTNxMC00IDQtNGgzbTE0IDBoM3E0IDAgNCA0djNtMCAxNHYzcTAgNC00IDRoLTNtLTE0IDBoLTNxLTQgMC00LTR2LTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMTIgMjBsMTEtNiAxMSA2LTExIDZ6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMyAyNWwxMCA1LjVMMzMgMjUiIHN0cm9rZT0iI2EwZWFmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
 <link rel="stylesheet" href="./panit.css?v=ff2557f8da">
 </head>
@@ -343,7 +343,7 @@
    </div>
    <div class="fieldHint" id="fieldHint" hidden><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg><span data-t="fieldHint"></span></div>
    <div id="message" role="alert" hidden></div><button id="tryAgain" class="link" style="margin-top:12px" data-t="reload" hidden></button>
-   <div id="checkline" hidden><label><input type="checkbox" id="reference"><span data-t="affirm"></span></label><label><input type="checkbox" id="wantNotes" checked><span data-t="optNotes"></span></label></div>
+   <div id="checkline" hidden><label><input type="checkbox" id="reference"><span data-t="affirm"></span></label><label><input type="checkbox" id="wantNotes"><span data-t="optNotes"></span></label></div>
    <div id="actions">
     <button class="primary" id="camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span data-t="open"></span></button>
     <button class="secondary" id="upload"><svg class="icon" aria-hidden="true"><use href="#i-image-up"/></svg><span data-t="upload"></span></button>
@@ -425,7 +425,7 @@
    <aside class="card labelHelp">
     <h2><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-t="meaningTitle"></span></h2>
     <p data-instruction="meaningBody"></p>
-    <p data-t="meaningLimit"></p>
+    <p data-instruction="meaningLimit"></p>
    </aside>
   </div>
  </div>
@@ -441,6 +441,6 @@
 <dialog id="confirmClear"><h2 data-t="clearAsk"></h2><p data-t="clearInfo"></p><div class="tools"><button id="cancel" class="secondary" data-t="cancel"></button><button id="erase" class="primary" data-t="clear"></button></div></dialog>
 
 <script src="./ort.js"></script>
-<script src="./inference.js"></script>
-<script src="./panit.js?v=728b4dac51"></script>
+<script src="./inference.js?v=e386681182ac"></script>
+<script src="./panit.js?v=0cb04c01c571"></script>
 </body></html>

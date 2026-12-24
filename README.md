@@ -1,19 +1,27 @@
-# PANIT WEB v2
+# PANIT WEB v2.1
 
 [Open the PANIT research demo](https://klentjhono-netizen.github.io/PANIT-WEB/) · [How to use PANIT](https://klentjhono-netizen.github.io/PANIT-WEB/#guide) · [Sources and licenses](NOTICES.txt)
 
-PANIT compares the center of a printed skin reference with visually marked and clearer regions in psoriasis-labeled photographs. **For noncommercial research only.** PANIT cannot diagnose or rule out any skin condition. Consult a qualified health professional about skin concerns.
+**New images receive photo-quality checks only.** PANIT cannot identify or exclude melanoma, psoriasis or other conditions. A previously displayed “Psoriasis” or “Healthy skin” label cannot establish what a spot is. Seek prompt medical care for a new, changing, bleeding or concerning spot.
 
-## Try the demo
+## How to use the research demo
 
-1. Use a current browser with WebAssembly support. Wait for **Model v2 ready**. The first load downloads about 10 MB.
-2. Choose **Try test chart** and **Check quality** to test the app without using a photograph. The chart only checks image quality.
-3. To run the model, use an approved, de-identified study reference. Center the skin detail in the square and keep labels and borders outside it. Confirm the reference and select **Analyze image**. Optional AI visual notes download about 70 MB on first use. You can turn them off before analysis.
-4. Use **Save result** for JSON or **Session log → Export CSV** for a table. Keep exports private. Refreshing the page clears the session.
+1. Wait for **Research mode · v2.1**. Replace old offline copies. If an old tab is still open, close and reopen it.
+2. Use **Try test chart** and **Check quality** to practice with an image that contains no skin.
+3. Choose **Open camera** or **Upload image** for authorized research materials without identifying information. Choose **Check image**. New captures and unregistered uploads return **No skin assessment** with technical measurements only. Neither the confirmation box nor passing a quality check can enable classification.
+4. Use **Save result** for JSON or **Session log → Export CSV**. The app withholds all disease labels, model scores and AI notes on new images, including images of psoriasis.
 
 GitHub Pages serves the app and model files and can log requests for them. The app processes images on your device. It sends no photographs, results or session records to a server. Do not use patient photos.
 
-## How to interpret the output
+## How the restriction works
+
+Before inference, the app checks the dimensions and SHA-256 digest of the complete decoded RGB pixels against the 46 archived internal test tiles. Only an exact 80 × 80 match can replay the study. Failed verification, including an unavailable digest API, gives no skin assessment. Filenames, metadata, confidence and user declarations cannot establish a match. The registry contains no photographs or target labels.
+
+The original digital experiment used full prepared tiles without a camera gate. Replay uses those same inputs and the frozen cutoff. Results say **Marked pattern**, **Clearer pattern** or **Uncertain**. Those words describe reference patterns only. Additional visual notes are optional on the hosted page. Changing the interface language never changes the decision.
+
+This is a restriction on where the CNN can run. It does not detect a new condition or add an unknown class to the trained model. The CNN weights, pilot scores and development partitions are unchanged. **For noncommercial research only.**
+
+## Original pilot and limitations
 
 This separate pilot used 114 psoriasis-labeled photos. An AI assistant selected one visibly marked region and one clearer region per photo. Both regions from each photo stayed together in the same split. Training used 73 pairs, calibration used 18 and testing used 23. Matching regions within each photo reduces differences in image source and size. Other biases can remain.
 

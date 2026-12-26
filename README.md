@@ -2,7 +2,7 @@
 
 [Open PANIT](https://klentjhono-netizen.github.io/PANIT-WEB/) · [How to use](https://klentjhono-netizen.github.io/PANIT-WEB/#guide) · [Standalone HTML](https://klentjhono-netizen.github.io/PANIT-WEB/PANIT.html) · [Sources and licenses](NOTICES.txt)
 
-PANIT compares approved research photographs with two patterns. It cannot diagnose skin conditions or rule out melanoma. Seek prompt medical care for a new, changing, bleeding or concerning spot. No result should determine whether someone seeks care.
+PANIT compares approved research photographs with two patterns. It cannot diagnose skin conditions or rule out a skin condition. Seek prompt medical care for a new, changing, bleeding or concerning spot. No result should determine whether someone seeks care.
 
 ## Consent and privacy
 
@@ -16,35 +16,30 @@ PANIT compares approved research photographs with two patterns. It cannot diagno
 
 **Psoriasis** and **Healthy skin** indicate resemblance to labeled examples. **Not detected** means no reliable match was made. It can indicate a missed target, inadequate quality, or a different condition. There is no reliable catch-all diagnosis. A damaged or unsupported file gives a file error.
 
-The adjustable heat map shows the selected class’s positive contributions to the CNN score. It uses the linear head weights and the last spatial feature map. Warmer colors show stronger relative contributions within one photo. The 5 × 5 activation grids are interpolated and projected onto the original image. A mirrored view is flipped back into alignment before combining maps. The result cannot locate a disease or measure its severity. There is no overlay for withheld labels. Optional CLIP notes do not change the screening decision.
+The adjustable heat map shows the selected class’s positive contributions to the CNN score. It uses the linear head weights and the last spatial feature map. Warmer colors show stronger relative contributions within one photo. The 5 × 5 activation grids are interpolated and projected onto the original image. The result cannot locate a disease or measure its severity. There is no overlay for withheld labels. The hosted app offers optional visual notes. The standalone HTML in this repository omits that feature to limit download size. Both use the same screening models.
 
-## Research evaluation
+## Browser evaluation
 
-The main test split has 1,053 photos withheld from fitting. Development included comparisons on these data. The results require fresh independent validation. Counts reflect the original labels and technical gates. Quality blocks are already included in the Not detected column.
+These counts come from one Chromium run of the app using archived research photos. The main collection has 1,053 photos withheld from fitting. We used outcomes from this split to compare candidate filters, so these are development results. Source labels were not independently verified. Quality blocks already count toward Not detected.
 
-| Reference group | Healthy skin | Psoriasis | Not detected | Quality blocks | Total |
+| Source label | Healthy skin | Psoriasis | Not detected | Quality blocks | Total |
 |---|---:|---:|---:|---:|---:|
-| Normal folder | 65 | 0 | 42 | 15 | 107 |
-| Psoriasis filenames | 0 | 11 | 99 | 22 | 110 |
-| Melanoma folder | 0 | 0 | 315 | 183 | 315 |
-| Eczema folder | 0 | 1 | 272 | 67 | 273 |
-| Similar conditions | 0 | 0 | 99 | 12 | 99 |
-| Arsenic folder | 0 | 0 | 149 | 0 | 149 |
+| Psoriasis | 0 | 23 | 87 | 22 | 110 |
+| Healthy skin | 59 | 0 | 48 | 15 | 107 |
+| Other conditions | 0 | 4 | 832 | 262 | 836 |
 
-The model matched **11 of 110** psoriasis examples and **65 of 107** normal examples. Of 12 psoriasis matches, 11 agreed with the source label. One eczema example matched the psoriasis pattern. Of the 315 melanoma examples, 183 failed image-quality checks and 132 reached the classifier. These numbers do not establish clinical sensitivity or a guarantee of rejection.
+The previous browser model matched 11 of 110 psoriasis examples. The retrained app matched 23 of 110 (20.9%) and missed 87. Of 27 psoriasis results, 23 agreed with the reference label (85.2%). Of the 836 other images, 832 received no match (99.5%), including 262 that failed quality checks. The remaining 4 received a false psoriasis match.
 
-The model withheld every label in a separate 107-case SCIN check. This included **all 17 psoriasis cases**, 30 eczema cases and 60 other cases. A further check of 100 non-overlapping SCIN cases across 12 other condition labels produced 100 withheld results, including 40 stopped by quality checks. These were selected using leading weighted differential labels of at least 0.80 for the other conditions. The labels were not independently verified. Sources, camera style, skin tones, body site and capture quality may affect results.
+**A separate 107-photo SCIN check produced no matches at all. PANIT missed every one of its 17 psoriasis examples.** The remaining 90 photos were outside the two target classes. This is a major limitation for use on new photos. Camera type, framing, skin tone, body site and the original data sources may affect results. The main dataset lacks patient IDs, so different photos of one person could occur in several partitions.
 
-## Model and decision rule
+The Python evaluation of the same release returned 24 of 110 psoriasis matches, 64 of 107 healthy skin matches and three false matches among 836 other photos. Python and Chromium differed on 7 of 1,160 final outputs. Image decoding, resizing and quantized inference may differ by platform. The browser counts appear in the How to use tab.
 
-Two MobileNetV3Small branches share their frozen early layers. The first was fine-tuned on 3,153 images from Skin Diseases Identification. The second included those images plus 131 SCIN images from 112 cases. Source metadata guided the selection of camera images and psoriasis filename families. Exact duplicates and estimated near-duplicates were grouped before the split. Patient identifiers are unavailable for the main set, so patient independence cannot be verified.
+## How the app makes a match
 
-Both branches process the full photo and the central 75% inset as 160 × 160 RGB arrays. The central framing square guides a separate quality check. The two non-target channels represent melanoma-folder and other examples. These channels can withhold a match and never produce a disease label.
+A MobileNetV3Small CNN initialized with ImageNet weights was fine-tuned on 700 photos labeled healthy skin (320) or psoriasis (380). The CNN compares the full photo and a centered 75% crop, each resized to 160 × 160. Each view must give the same class a softmax score of at least 0.75. These scores do not estimate disease probability.
 
-For psoriasis the four target scores must each reach 0.85. For a possible Normal match, all scores must reach 0.65 on both the original and mirrored views. For each branch and crop the engine averages the two orientations’ logits, applies softmax, then requires the mean Normal score across four outputs to reach 0.925. The mirror pass is skipped when it cannot affect a decision. The melanoma-folder score must be at most 0.01 in every required view. The minimum cosine similarities to training prototypes are 0.6294 and 0.6538 in the first branch and 0.5525 and 0.5923 in the second, ordered Normal then psoriasis. For Normal the two orientations’ similarities are averaged. These thresholds are engineering settings. Scores are not disease probabilities.
+A separate filter can withhold a proposed match. It uses the previous frozen two-branch network on the two views and their reflections, plus a frozen DINOv2 Small encoder with a linear classifier trained on 3,284 photos. The training pool includes a wider range of skin patterns. The filter can never issue an additional condition label. It cannot reject every out-of-scope image. The quality and similarity thresholds remain experimental.
 
-The updated Normal rule matched six additional normal-folder images on the main split. An alternative mirrored rule for psoriasis increased false matches in development and was rejected. No weights were retrained for this interface release.
-
-The uncompressed ONNX SHA-256 is `8090d5ecec415797997a4eabc1184cbd63f45f32dd87f7fdb372b23d6a083813`. GitHub Pages serves the app from the gh-pages branch. The optional contact service has its own security boundary. No private keys or raw study photographs are distributed with this website.
+The heat map is calculated from the binary CNN. It does not explain the rejection filter. The main ONNX file has SHA-256 `6c4e1676f4d8a3c640f67ea0b1a82b2969bcf54b44f8ece2c7e0e70638750fc2`. GitHub Pages serves the site from the gh-pages branch. No study photos, participant information or private keys are included.
 
 For noncommercial research only. See [NOTICES.txt](NOTICES.txt).
